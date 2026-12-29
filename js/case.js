@@ -53,51 +53,18 @@
 
   /* ---------- dark mode (saved in localStorage as dc-theme, so other pages can pick it up) ----------
      The new colour spills out of whichever switch you pressed, like the loading screen's drop. */
-  var themeBtn = $('#themeBtn'), themeToggle = $('#themeToggle'), themeMeta = $('meta[name="theme-color"]');
-  var bits = document.createElement('div'); bits.className = 'tgl-bits'; bits.setAttribute('aria-hidden', 'true'); document.body.appendChild(bits);
+  var themeBtns = $$('[data-theme-switch]'), themeMeta = $('meta[name="theme-color"]');
   function paintTheme() {
     var dark = isDark();
-    themeBtn.setAttribute('aria-checked', dark ? 'true' : 'false');
-    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', dark ? 'true' : 'false'); });
     if (themeMeta) themeMeta.setAttribute('content', dark ? '#0F0F11' : '#E9E9E6');
     themeListeners.forEach(function (fn) { fn(dark); });
-  }
-  /* the splash: champagne glitter sprays up when it goes dark, ink drops fall when it goes light */
-  function burst(toDark) {
-    if (!motion || !Element.prototype.animate) return;
-    var knob = $('.tgl-knob', themeBtn);
-    knob.animate([{ scale: '1 1' }, { scale: '1.5 .7', offset: .35 }, { scale: '.86 1.14', offset: .7 }, { scale: '1 1' }], { duration: 720, easing: 'ease-out' });
-    var k = knob.getBoundingClientRect(), cx = k.left + k.width / 2 + (toDark ? 32 : -32), cy = k.top + k.height / 2;
-    for (var i = 0; i < 18; i++) {
-      var s = document.createElement('i'), a = rand(0, 6.283), dist = rand(26, 78);
-      var sz = toDark ? rand(2, 5) : rand(3, 8);
-      s.className = 'tgl-bit' + (toDark ? ' sv' + (i % 4 === 0 ? ' star' : '') : '');
-      if (toDark && i % 4 === 0) sz = rand(7, 11);
-      s.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz + 'px';
-      bits.appendChild(s);
-      var dx = Math.cos(a) * dist, dy = Math.sin(a) * dist * 0.8 - (toDark ? 18 : 6);
-      var c = 'translate(-50%,-50%) ';
-      var kf = toDark
-        ? [{ transform: c + 'scale(0)', opacity: 1 }, { transform: c + 'translate(' + dx + 'px,' + dy + 'px) scale(1) rotate(60deg)', opacity: 1, offset: .55 }, { transform: c + 'translate(' + dx * 1.25 + 'px,' + (dy * 1.25 - 6) + 'px) scale(0) rotate(120deg)', opacity: 0 }]
-        : [{ transform: c + 'scale(.3)', opacity: 1 }, { transform: c + 'translate(' + dx * 0.8 + 'px,' + (dy - 14) + 'px) scale(1)', opacity: 1, offset: .35 }, { transform: c + 'translate(' + dx + 'px,' + (dy + 46) + 'px) scale(.7)', opacity: 0 }];
-      s.animate(kf, { duration: rand(650, 1050), easing: toDark ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' }).onfinish = s.remove.bind(s);
-    }
   }
   function setTheme(dark, from) {
     if (dark === isDark()) return;
     try { localStorage.setItem('dc-theme', dark ? 'dark' : 'light'); } catch (e) {}
     function apply() { root.classList.toggle('dark', dark); paintTheme(); }
     var b = from.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-    if (from === themeBtn) {
-      var tr = $('.tgl-track', themeBtn).getBoundingClientRect(); x = tr.left + tr.width / 2; y = tr.top + tr.height / 2;
-      burst(dark);
-      /* a drop of the new colour lands in whichever pool is behind the switch */
-      [[inkTop, $('#top')], [inkFoot, $('#contact')]].forEach(function (pair) {
-        if (!pair[0]) return;
-        var hr = pair[1].getBoundingClientRect();
-        if (y > hr.top && y < hr.bottom) setTimeout(function () { pair[0].dropAt(x - hr.left - 40, y - hr.top - 40, 1.2); }, motion ? 260 : 0);
-      });
-    }
     if (!motion || !document.startViewTransition) { apply(); return; }
     var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     var t = document.startViewTransition(apply);
@@ -106,19 +73,18 @@
         { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
     }).catch(function () {});
   }
-  [themeBtn, themeToggle].forEach(function (b) { b.addEventListener('click', function () { setTheme(!isDark(), b); }); });
+  themeBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(!isDark(), b); }); });
   paintTheme();
 
-  /* the switch tucks away while you scroll down to read, and comes back when you scroll up or reach the end */
+  /* go to top: appears once the first screen is behind you */
   (function () {
-    var lastY = scrollY, acc = 0;
-    addEventListener('scroll', function () {
-      var y = scrollY, d = y - lastY; lastY = y;
-      acc = (d > 0) === (acc > 0) ? acc + d : d;
-      var end = y + innerHeight > document.documentElement.scrollHeight - 80;
-      if (y < 120 || end || acc < -40) themeBtn.classList.remove('tgl-away');
-      else if (acc > 40) themeBtn.classList.add('tgl-away');
-    }, { passive: true });
+    var btn = $('#toTop');
+    function check() { var on = scrollY > innerHeight * 0.8; btn.classList.toggle('in', on); btn.tabIndex = on ? 0 : -1; }
+    btn.addEventListener('click', function () {
+      if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' });
+      btn.blur();
+    });
+    addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
   })();
 
   /* ---------- menu: a full-screen sheet with its own name and close button ---------- */
@@ -148,7 +114,7 @@
 
   /* ---------- folded nav: takes over once the header has scrolled away ---------- */
   (function () {
-    var dock = $('#dock'), btn = $('#dockBtn'), links = $$('#dockLinks a'), hero = $('#top'), open = false;
+    var dock = $('#dock'), btn = $('#dockBtn'), links = $$('#dockLinks a, #dockLinks button'), hero = $('#top'), open = false;
     if (!dock) return;
     var wide = matchMedia('(min-width:861px)');
     function setOpen(v, focusBtn) {
@@ -161,7 +127,7 @@
       if (!wide.matches) { setOpen(false); setMenu(true); return; }   // phones: the full-screen menu
       setOpen(!open);
     });
-    links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    $$('#dockLinks a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
     document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') setOpen(false, true); });
     document.addEventListener('pointerdown', function (e) { if (open && !dock.contains(e.target)) setOpen(false); });
     function check() {

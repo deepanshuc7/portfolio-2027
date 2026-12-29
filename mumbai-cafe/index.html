@@ -7,6 +7,11 @@
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <meta name="description" content="A UX case study by Deepanshu Chaudhary: a table reservation app for a cafe in Mumbai, from interviews to prototype.">
 <meta name="theme-color" content="#E9E9E6">
+<link rel="canonical" href="https://www.deepanshu.space/mumbai-cafe/">
+<meta property="og:title" content="Mumbai Cafe case study | Deepanshu Chaudhary">
+<meta property="og:description" content="A UX case study by Deepanshu Chaudhary: a table reservation app for a cafe in Mumbai, from interviews to prototype.">
+<meta property="og:image" content="https://www.deepanshu.space/images/mumbai-cafe.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="../css/400.css" rel="stylesheet">
 <link href="../css/500.css" rel="stylesheet">
 <link href="../css/600.css" rel="stylesheet">
@@ -27,26 +32,24 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="head">
-  <a class="name-stack" href="../index.html" aria-label="Deepanshu Chaudhary, home"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+  <a class="name-stack" href="../index.html" aria-label="deepanshu.space, home"><span data-roll="">Deepanshu</span><span data-roll="">.space</span></a>
   <nav class="head-nav" aria-label="Main">
     <a href="../index.html#work"><span data-roll="">Work</span></a>
     <a href="../index.html#about"><span data-roll="">About</span></a>
     <a href="../index.html#experience"><span data-roll="">Experience</span></a>
     <a href="../index.html#skills"><span data-roll="">Skills</span></a>
     <a href="../index.html#contact"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="navTheme" data-theme-switch aria-pressed="false"><span data-roll="">Dark</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
     <button type="button" class="nav-motion" id="navMotion" aria-pressed="true"><span data-roll="">Motion</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
   </nav>
   <button type="button" class="bars" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
 </header>
 
-<button type="button" class="tgl" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode">
-  <span class="tgl-say" aria-hidden="true"><span class="t-ink">Add some sparkle</span><span class="t-dark">Back to paper</span></span>
-  <span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span>
-</button>
+<button type="button" class="to-top" id="toTop" aria-label="Go to top" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg></button>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden="">
   <div class="menu-top">
-    <a class="name-stack" href="../index.html"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+    <a class="name-stack" href="../index.html"><span data-roll="">Deepanshu</span><span data-roll="">.space</span></a>
     <button type="button" class="bars x" id="menuClose" aria-label="Close menu"><span></span><span></span></button>
   </div>
   <nav aria-label="Site">
@@ -62,7 +65,7 @@
   <div class="menu-foot">
     <div class="toggles">
       <button type="button" class="motion" id="motionToggle" aria-pressed="true"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Animations</span></button>
-      <button type="button" class="motion" id="themeToggle" aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
+      <button type="button" class="motion" id="themeToggle" data-theme-switch aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
     </div>
     <div class="links">
       <a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a>
@@ -78,6 +81,7 @@
     <a href="../index.html#experience" style="--i:2" tabindex="-1"><span data-roll="">Experience</span></a>
     <a href="../index.html#skills" style="--i:3" tabindex="-1"><span data-roll="">Skills</span></a>
     <a href="../index.html#contact" style="--i:4" tabindex="-1"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="dockTheme" data-theme-switch aria-pressed="false" style="--i:5" tabindex="-1"><span data-roll="">Dark</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
   </div></nav>
   <button type="button" class="dock-btn" id="dockBtn" aria-expanded="false" aria-controls="dockLinks"><span class="dock-say"><span class="m">Menu</span><span class="c">Close</span></span><span class="dock-ic" aria-hidden="true"><i></i><i></i></span></button>
 </div>

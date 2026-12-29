@@ -37,12 +37,6 @@
   html.dark .t-dark { display:inline; }
   /* switching themes: the new colour spills out from the switch (see setTheme) */
   ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
-  /* the switch and its splash sit above the spill, so you watch them move the whole time */
-  .tgl { view-transition-name:tgl; }
-  .tgl-bits { view-transition-name:tgl-bits; }
-  ::view-transition-old(tgl), ::view-transition-old(tgl-bits) { display:none; }
-  ::view-transition-new(tgl), ::view-transition-new(tgl-bits) { animation:none; }
-  ::view-transition-group(tgl), ::view-transition-group(tgl-bits) { animation:none; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   html.still, html.lenis, html.lenis body { scroll-behavior:auto; }
@@ -101,6 +95,7 @@
   .nav-sw{position:relative;width:30px;height:16px;border:1px solid currentColor;border-radius:100px}
   .nav-knob{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:currentColor;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
   .nav-motion[aria-pressed="true"] .nav-knob{transform:translateX(14px)}
+  .nav-motion:hover .roll .ch{transform:translateY(-1.15em)}
   .nav-motion:focus-visible{outline:1px solid currentColor;outline-offset:4px}
   @media (min-width:861px) { .bars { display:none; } }
   @media (max-width:860px) { .head-nav { display:none; } }
@@ -125,9 +120,10 @@
   .dock-links { display:grid; grid-template-columns:0fr; transition:grid-template-columns .65s var(--ease); }
   .dock.open .dock-links { grid-template-columns:1fr; }
   .dock-links > div { overflow:hidden; display:flex; align-items:center; gap:clamp(20px,2.2vw,32px); white-space:nowrap; }
-  .dock-links a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; opacity:0; transform:translateX(14px); transition:opacity .3s, transform .5s var(--ease); }
-  .dock-links a:last-child { margin-right:clamp(22px,2.4vw,34px); }
-  .dock.open .dock-links a { opacity:1; transform:none; transition-delay:calc(.15s + (4 - var(--i)) * 50ms); }
+  .dock-links a, .dock-links .nav-motion { flex:none; display:inline-flex; align-items:center; min-height:44px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; opacity:0; transform:translateX(14px); transition:opacity .3s, transform .5s var(--ease); }
+  .dock-links .nav-motion { margin-right:clamp(22px,2.4vw,34px); }
+  .dock-links .nav-motion { opacity:0; transform:translateX(14px); transition:opacity .3s, transform .5s var(--ease); }
+  .dock.open .dock-links a, .dock.open .dock-links .nav-motion { opacity:1; transform:none; transition-delay:calc(.15s + (5 - var(--i)) * 50ms); }
   .dock-btn { display:inline-flex; align-items:center; gap:14px; min-height:44px; padding:0 12px 0 0; border:0; background:none; color:inherit; font:inherit; font-size:13px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
   .dock-ic { position:relative; width:24px; height:12px; }
   .dock-ic i { position:absolute; left:0; right:0; height:1px; background:currentColor; transition:transform .45s var(--ease), top .45s var(--ease); }
@@ -142,62 +138,15 @@
   .still .dock, .still .dock-links, .still .dock-links a, .still .dock-say > span, .still .dock-ic i { transition:none; }
   @media (max-width:860px) { .dock { height:48px; padding:0 8px 0 20px; } .dock-links { display:none; } }
 
-  /* ============ Theme switch: floats bottom right, always in reach ============
-     Light: the knob is a wobbling drop of ink, and a few sparkles hint at the other side.
-     Dark: it rolls over and turns into a ball of champagne glitter that twinkles.
-     Flipping it squashes the knob and throws a little splash (see burst() in the script). */
-  .tgl { position:fixed; right:var(--gut); bottom:calc(clamp(20px,3vw,40px) + 40px + env(safe-area-inset-bottom)); z-index:700; display:flex; align-items:center; gap:12px; min-height:48px; padding:0; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-  .tgl { transition:translate .5s var(--ease), opacity .35s; }
-  .tgl.tgl-away { translate:0 160%; opacity:0; pointer-events:none; }
-  .tgl:focus-visible { outline:none; }
-  .tgl:focus-visible .tgl-track { outline:2px solid var(--ink); outline-offset:3px; }
-  .tgl-track { position:relative; display:block; width:68px; height:36px; border-radius:100px; background:#E9E9E6; border:1px solid #111; box-shadow:0 8px 24px -12px rgba(0,0,0,.55); overflow:hidden; transition:background .6s var(--ease-io), border-color .6s, scale .3s var(--ease); }
-  .tgl:active .tgl-track { scale:.93; }
-  /* the hint on the far side: little sparkles in light mode, a spot of ink in dark mode */
-  .tgl-track::before { content:""; position:absolute; right:9px; top:50%; width:16px; height:16px; margin-top:-8px; background:
-      radial-gradient(circle at 30% 30%, #8a8c93 0 1px, transparent 1.6px),
-      radial-gradient(circle at 75% 45%, #8a8c93 0 1.3px, transparent 1.9px),
-      radial-gradient(circle at 40% 80%, #8a8c93 0 .9px, transparent 1.5px);
-    animation:tglTw 1.8s ease-in-out infinite; transition:opacity .4s; }
-  .tgl-track::after { content:""; position:absolute; left:13px; top:50%; width:9px; height:9px; margin-top:-4.5px; border-radius:50%; background:rgba(233,233,230,.28); opacity:0; transition:opacity .4s; }
-  html.dark .tgl-track { background:#0F0F11; border-color:rgba(232,210,165,.6); box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 8px 26px -10px rgba(235,205,145,.4); }
-  html.dark .tgl-track::before { opacity:0; }
-  html.dark .tgl-track::after { opacity:1; }
-  .tgl-knob { position:absolute; top:3px; left:3px; width:28px; height:28px; border-radius:50%; background:radial-gradient(circle at 34% 30%, #55555d 0, #151517 45%, #000 100%); transition:translate .75s cubic-bezier(.6,-.35,.25,1.35), left .35s var(--ease); animation:tglBlob 3.6s ease-in-out infinite; }
-  .tgl-knob::before { content:""; position:absolute; left:7px; top:6px; width:6px; height:4px; border-radius:50%; background:rgba(255,255,255,.55); transform:rotate(-30deg); transition:opacity .4s; }
-  .tgl-knob::after { content:""; position:absolute; right:1px; top:0; width:11px; height:11px; background:#FFF6E3; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); opacity:0; }
-  html.dark .tgl-knob {
-    translate:32px 0;
-    background:
-      radial-gradient(circle at 26% 30%, #FFF8EA 0 1px, transparent 1.7px),
-      radial-gradient(circle at 62% 20%, #fff 0 .8px, transparent 1.4px),
-      radial-gradient(circle at 46% 56%, #fff 0 1.1px, transparent 1.8px),
-      radial-gradient(circle at 76% 64%, #FFE9C2 0 .8px, transparent 1.4px),
-      radial-gradient(circle at 24% 74%, #fff 0 .7px, transparent 1.3px),
-      radial-gradient(circle at 58% 84%, #F1D9A8 0 .7px, transparent 1.3px),
-      radial-gradient(circle at 84% 40%, #fff 0 .6px, transparent 1.2px),
-      radial-gradient(circle at 34% 30%, #FBF1DE 0, #D8BC86 42%, #806640 100%);
-    animation:tglSpin 7s linear infinite;
-  }
-  html.dark .tgl-knob::before { opacity:0; }
-  html.dark .tgl-knob::after { animation:tglStar 2.6s ease-in-out infinite; }
-  @media (hover:hover) {
-    .tgl:hover .tgl-knob { left:7px; }
-    html.dark .tgl:hover .tgl-knob { left:-1px; }
-  }
-  @keyframes tglBlob { 0%,100% { border-radius:50%; } 33% { border-radius:56% 44% 52% 48% / 46% 54% 46% 54%; } 66% { border-radius:46% 54% 44% 56% / 54% 46% 54% 46%; } }
-  @keyframes tglSpin { to { rotate:360deg; } }
-  @keyframes tglStar { 0%,55%,100% { opacity:0; scale:.2; } 70% { opacity:1; scale:1; } }
-  @keyframes tglTw { 0%,100% { opacity:.35; } 50% { opacity:1; } }
-  /* a label slides out on hover (mouse only, phones just tap) */
-  .tgl-say { padding:7px 12px; border-radius:100px; background:var(--bg); border:1px solid var(--line); color:var(--ink); font-size:11px; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; opacity:0; translate:10px 0; pointer-events:none; transition:opacity .35s, translate .5s var(--ease); }
-  @media (hover:hover) and (pointer:fine) { .tgl:hover .tgl-say, .tgl:focus-visible .tgl-say { opacity:1; translate:0 0; } }
-  @media (hover:none), (pointer:coarse) { .tgl-say { display:none; } }
-  /* the splash thrown when it flips */
-  .tgl-bits { position:fixed; inset:0; z-index:701; pointer-events:none; overflow:hidden; }
-  .tgl-bit { position:absolute; display:block; border-radius:50%; background:#111; }
-  .tgl-bit.sv { background:#F5DFB2; box-shadow:0 0 7px rgba(245,215,160,.9); }
-  .tgl-bit.star { border-radius:0; box-shadow:none; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); }
+  /* ============ Go to top: sits in the page margin, ink fills it on hover ============ */
+  .to-top { position:fixed; right:max(10px, calc((var(--gut) - 44px) / 2)); bottom:calc(76px + env(safe-area-inset-bottom)); z-index:700; display:grid; place-items:center; width:44px; height:44px; overflow:hidden; border:1px solid var(--ink); border-radius:50%; background:var(--bg); color:var(--ink); opacity:0; transform:translateY(16px); pointer-events:none; transition:opacity .4s, transform .6s var(--ease), color .4s var(--ease-io); }
+  .to-top.in { opacity:1; transform:none; pointer-events:auto; }
+  .to-top::before { content:""; position:absolute; inset:-1px; background:var(--ink); border-radius:50% 50% 0 0; transform:translateY(103%); transition:transform .5s var(--ease-io); }
+  .to-top svg { position:relative; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.5; transition:transform .5s var(--ease); }
+  .to-top:hover, .to-top:focus-visible { color:var(--bg); }
+  .to-top:hover::before, .to-top:focus-visible::before { transform:none; }
+  .to-top:hover svg { transform:translateY(-2px); }
+  .menu:not([hidden]) ~ .to-top { opacity:0; pointer-events:none; }
   .bars span { position:absolute; left:4px; right:4px; height:2px; background:currentColor; transition:transform .45s var(--ease-io), top .45s var(--ease-io); }
   .bars span:first-child { top:14px; }
   .bars span:last-child { top:26px; }
@@ -537,6 +486,5 @@
     .pool-foot .city { display:none; }
     .hint { bottom:calc(112px + env(safe-area-inset-bottom)); }
     .menu-foot { flex-direction:column; align-items:flex-start; }
-    .tgl { bottom:calc(150px + env(safe-area-inset-bottom)); }   /* clear of the hint and the bottom row on small screens */
     .caps { font-size:22px; }
   }
