@@ -1,0 +1,1255 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deepanshu Chaudhary | Researcher, designer, developer</title>
+<link rel="icon" href="images/favicon.ico" sizes="32x32">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="description" content="Deepanshu Chaudhary researches, designs and builds digital products across web and mobile. Based in Mechelen, Belgium.">
+<meta name="theme-color" content="#E9E9E6">
+<link href="css/400.css" rel="stylesheet">
+<link href="css/500.css" rel="stylesheet">
+<link href="css/600.css" rel="stylesheet">
+<script>
+  (function () {
+    var h = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { var s = localStorage.getItem('dc-motion'); if (s !== null) still = s !== '1'; } catch (e) {}
+    h.classList.add('js'); if (still) h.classList.add('still');
+    /* dark mode: set before anything paints, so a dark visit never flashes the paper colour */
+    var dark = false; try { dark = localStorage.getItem('dc-theme') === 'dark'; } catch (e) {}
+    if (dark) { h.classList.add('dark'); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#0F0F11'); }
+    /* the loading screen shows once per visit, and never with animations off */
+    var seen = false; try { seen = sessionStorage.getItem('dc-loaded') === '1'; } catch (e) {}
+    if (!still && !seen) h.classList.add('loading');
+  })();
+</script>
+<link href="css/site.css" rel="stylesheet">
+<style>
+  html.dark #ldDrops { filter:url(#ldGlitF); }
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <p class="ld-name"><span>Deepanshu</span><span>Chaudhary</span></p>
+  <svg class="ld-blob" viewBox="-100 -100 200 200"><defs><filter id="ldGoo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="6"></feGaussianBlur><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"></feColorMatrix></filter><filter id="ldGlitF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="6"></feGaussianBlur><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix><feFlood flood-color="#221E19" result="base"></feFlood><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="2" result="n"><animate attributeName="seed" values="2;7;13;19;29;41" dur="0.7s" calcMode="discrete" repeatCount="indefinite"></animate></feTurbulence><feColorMatrix in="n" values="0 0 0 0 .98  0 0 0 0 .88  0 0 0 0 .68  9 0 0 0 -5.3" result="dots"></feColorMatrix><feComposite in="dots" in2="base" operator="over"></feComposite><feComposite in2="goo" operator="in"></feComposite></filter></defs><g filter="url(#ldGoo)" id="ldDrops"></g></svg>
+  <p class="ld-count"><span id="ldNum">0</span></p>
+  <p class="ld-note"><span class="t-ink">Stirring the ink</span><span class="t-dark">Stirring the champagne</span></p>
+</div>
+<script>
+/* Loading screen. Progress creeps up on its own and jumps to the end once the page has loaded.
+   A few drops of ink circle and merge in the middle, growing with the count. At 100 they flood
+   the screen and the whole sheet lifts away. */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('loading')) return;
+  var box = document.getElementById('loader'), num = document.getElementById('ldNum'), g = document.getElementById('ldDrops');
+  var NS = 'http://www.w3.org/2000/svg', drops = [];
+  for (var i = 0; i < 7; i++) { var c = document.createElementNS(NS, 'circle'); g.appendChild(c); drops.push({ el: c, a: i / 7 * 6.283, s: 0.6 + Math.random() * 0.9, o: 18 + Math.random() * 22, r: 6 + Math.random() * 8 }); }
+  var start = performance.now(), loaded = false, shown = 0, done = false, flood = 0;
+  addEventListener('load', function () { loaded = true; });
+  setTimeout(function () { loaded = true; }, 3500);           // never hold anyone up for long
+  var lastF = performance.now();
+  function frame() {
+    var now = performance.now(), dt = Math.min(.1, (now - lastF) / 1000) * 60; lastF = now;
+    var t = (now - start) / 1000;
+    var goal = loaded && t > 0.5 ? 100 : Math.min(88, 100 * (1 - Math.exp(-t * 0.9)));
+    shown += (goal - shown) * (1 - Math.pow(1 - (loaded ? 0.2 : 0.07), dt));
+    if (goal === 100 && shown > 98.6) shown = 100;
+    num.textContent = Math.floor(shown);
+    var p = shown / 100;
+    if (shown === 100 && !done) { done = true; finish(); }
+    if (done) flood = Math.min(1, flood + 0.055 * dt);
+    drops.forEach(function (d, k) {
+      var ang = d.a + t * d.s * (k % 2 ? -1 : 1);
+      var orbit = d.o * (1 - p * 0.75) + Math.sin(t * 2 + k) * 4;
+      d.el.setAttribute('cx', (Math.cos(ang) * orbit).toFixed(2));
+      d.el.setAttribute('cy', (Math.sin(ang) * orbit).toFixed(2));
+      d.el.setAttribute('r', (d.r * (0.35 + p * 1.6) + flood * flood * 440).toFixed(2));
+    });
+    if (!gone) requestAnimationFrame(frame);
+  }
+  var gone = false;
+  function finish() {
+    try { sessionStorage.setItem('dc-loaded', '1'); } catch (e) {}
+    box.classList.add('flood');
+    setTimeout(function () {
+      box.classList.add('lift');
+      root.classList.remove('loading');
+      document.dispatchEvent(new Event('dc:loaded'));
+      setTimeout(function () { gone = true; box.remove(); }, 900);
+    }, 420);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="name-stack" href="#top" aria-label="Deepanshu Chaudhary, home"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+  <nav class="head-nav" aria-label="Main">
+    <a href="#work"><span data-roll="">Work</span></a>
+    <a href="#about"><span data-roll="">About</span></a>
+    <a href="#experience"><span data-roll="">Experience</span></a>
+    <a href="#skills"><span data-roll="">Skills</span></a>
+    <a href="#contact"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="navMotion" aria-pressed="true"><span data-roll="">Motion</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+  </nav>
+  <button type="button" class="bars" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<button type="button" class="tgl" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode">
+  <span class="tgl-say" aria-hidden="true"><span class="t-ink">Add some sparkle</span><span class="t-dark">Back to paper</span></span>
+  <span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span>
+</button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden="">
+  <div class="menu-top">
+    <a class="name-stack" href="#top"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+    <button type="button" class="bars x" id="menuClose" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <nav aria-label="Site">
+    <ol>
+      <li><a href="#work" style="--i:0"><small>01</small><span data-roll="">Work</span></a></li>
+      <li><a href="#about" style="--i:1"><small>02</small><span data-roll="">About</span></a></li>
+      <li><a href="#experience" style="--i:2"><small>03</small><span data-roll="">Experience</span></a></li>
+      <li><a href="#education" style="--i:3"><small>04</small><span data-roll="">Education</span></a></li>
+      <li><a href="#skills" style="--i:4"><small>05</small><span data-roll="">Skills</span></a></li>
+      <li><a href="#contact" style="--i:5"><small>06</small><span data-roll="">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <div class="toggles">
+      <button type="button" class="motion" id="motionToggle" aria-pressed="true"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Animations</span></button>
+      <button type="button" class="motion" id="themeToggle" aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
+    </div>
+    <div class="links">
+      <a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a>
+      <a class="pill" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <nav class="dock-links" id="dockLinks" aria-label="Main, folded"><div>
+    <a href="#work" style="--i:0" tabindex="-1"><span data-roll="">Work</span></a>
+    <a href="#about" style="--i:1" tabindex="-1"><span data-roll="">About</span></a>
+    <a href="#experience" style="--i:2" tabindex="-1"><span data-roll="">Experience</span></a>
+    <a href="#skills" style="--i:3" tabindex="-1"><span data-roll="">Skills</span></a>
+    <a href="#contact" style="--i:4" tabindex="-1"><span data-roll="">Contact</span></a>
+  </div></nav>
+  <button type="button" class="dock-btn" id="dockBtn" aria-expanded="false" aria-controls="dockLinks"><span class="dock-say"><span class="m">Menu</span><span class="c">Close</span></span><span class="dock-ic" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+
+<main id="main">
+  <section class="pool" id="top" aria-labelledby="heroTitle">
+    <h1 class="sr-only" id="heroTitle">Deepanshu Chaudhary: UX researcher, product designer, developer, scrum master and product manager</h1>
+    <canvas id="inkTop" aria-hidden="true"></canvas>
+    <div class="over" aria-hidden="true">
+      <div class="hero-role"><p class="role" id="role"></p></div>
+      <div class="pool-foot">
+        <span class="hero-who">Research, design, code, delivery<br>Mechelen, Belgium</span>
+        <span class="hint" id="hintTop"><span class="hint-mouse">Move to stir the <span class="t-ink">ink</span><span class="t-dark">champagne</span>. Click to drop more.</span><span class="hint-touch">Tap to drop some <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span></span>
+        <a class="arrow-dn" href="#intro" tabindex="-1">Scroll <svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" id="intro" aria-label="Introduction">
+    <div class="intro-pin">
+      <p class="statement" id="statement">I turn messy ideas into clear flows, then design them, build them and test them. One person who can follow a product from the first interview to the last deploy.</p>
+      <span class="progress" id="introBar" aria-hidden="true"><i></i></span>
+    </div>
+  </section>
+
+
+  <section class="work" id="work" aria-label="Selected work">
+    <div class="w-list">
+      <div class="w-list-head">
+        <h2 id="workTitle">Selected work</h2>
+        <p>Apps, websites and case studies. Some I researched, some I designed, some I coded, and a few I did all three.</p>
+        <div class="w-filters" role="group" aria-label="Show projects by role">
+            <button type="button" class="w-filter" data-role="all" aria-pressed="true">All <b>0</b></button>
+            <button type="button" class="w-filter" data-role="research" aria-pressed="false">UX research <b>0</b></button>
+            <button type="button" class="w-filter" data-role="design" aria-pressed="false">Design <b>0</b></button>
+            <button type="button" class="w-filter" data-role="developer" aria-pressed="false">Development <b>0</b></button>
+            <button type="button" class="w-filter" data-role="product" aria-pressed="false">Product and delivery <b>0</b></button>
+          </div>
+      </div>
+      <article class="w-card rv" aria-labelledby="w1" data-roles="developer product" data-name="Type Type">
+          <a class="w-head" href="type-type/index.html" id="w1"><small>01</small><span class="w-name"><span data-roll="">Type</span> <span data-roll="">Type</span></span><span class="w-role">Developer</span></a>
+          <a aria-hidden="true" class="w-media" href="type-type/index.html" tabindex="-1"><img src="images/type-type.jpg" alt="" loading="lazy" draggable="false"></a>
+          <div class="w-info">
+            <p class="w-desc">A typing test where every keystroke has to register correctly. Built in React with test-driven development and <b>end-to-end tests in Playwright</b>.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>Type</dt><dd>Web app</dd></div><div><dt>Skills</dt><dd>React, TDD, Playwright, CI/CD</dd></div></dl>
+            <a class="w-link" href="type-type/index.html">Read case study <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+      <article class="w-card rv" aria-labelledby="w2" data-roles="design developer product" data-name="Heya">
+          <a class="w-head" href="heya/index.html" id="w2"><small>02</small><span class="w-name"><span data-roll="">Heya</span></span><span class="w-role">Product designer, tech lead</span></a>
+          <a aria-hidden="true" class="w-media" href="heya/index.html" tabindex="-1"><img src="images/heya.jpg" alt="" loading="lazy" draggable="false"></a>
+          <div class="w-info">
+            <p class="w-desc">An app for finding someone to play sport with. I designed it in Figma, then led technical development for a <b>four-person team</b> in React Native and Laravel.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>Product designer, tech lead</dd></div><div><dt>Type</dt><dd>Mobile app</dd></div><div><dt>Skills</dt><dd>User stories, usability testing, Figma, React Native, Laravel</dd></div></dl>
+            <a class="w-link" href="heya/index.html">Read case study <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+      <article class="w-card rv" aria-labelledby="w3" data-roles="research design" data-name="Mumbai Cafe">
+          <a class="w-head" href="mumbai-cafe/index.html" id="w3"><small>03</small><span class="w-name"><span data-roll="">Mumbai</span> <span data-roll="">Cafe</span></span><span class="w-role">UX researcher</span></a>
+          <a aria-hidden="true" class="w-media" href="mumbai-cafe/index.html" tabindex="-1"><img src="images/mumbai-cafe.jpg" alt="" loading="lazy" draggable="false"></a>
+          <div class="w-info">
+            <p class="w-desc">A table-booking app shaped by user interviews and a <b>remote usability study</b>, which showed people needed a separate page for their booking details.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>UX researcher</dd></div><div><dt>Type</dt><dd>Mobile app concept</dd></div><div><dt>Skills</dt><dd>Interviews, wireframing, Figma, usability testing</dd></div></dl>
+            <a class="w-link" href="mumbai-cafe/index.html">Read case study <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+      <article class="w-card rv" aria-labelledby="w4" data-roles="design developer" data-name="Syncrotech">
+          <a class="w-head" href="https://syncrotechm.com" target="_blank" rel="noopener" id="w4"><small>04</small><span class="w-name"><span data-roll="">Syncrotech</span></span><span class="w-role">Web designer</span></a>
+          <a aria-hidden="true" class="w-media" href="https://syncrotechm.com" target="_blank" rel="noopener" tabindex="-1"><img src="images/syncrotech.jpg" alt="" loading="lazy" draggable="false"></a>
+          <div class="w-info">
+            <p class="w-desc">A website for Syncrotech Machines, a manufacturer in Pune, structured around its products so buyers can <b>understand the business quickly</b>.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>Web designer</dd></div><div><dt>Type</dt><dd>Business website</dd></div><div><dt>Skills</dt><dd>Web design, responsive layout, content structure</dd></div></dl>
+            <a class="w-link" href="https://syncrotechm.com" target="_blank" rel="noopener">Visit site <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+      <article class="w-card rv" aria-labelledby="w5" data-roles="design" data-name="Volvo Truck App">
+          <div class="w-head" id="w5"><small>05</small><span class="w-name"><span data-roll="">Volvo</span> <span data-roll="">Truck</span> <span data-roll="">App</span></span><span class="w-role">Product designer, concept</span></div>
+          <div class="w-media"><img src="images/volvo.jpg" alt="" loading="lazy" draggable="false"></div>
+          <div class="w-info">
+            <p class="w-desc">A redesign concept for a truck companion app. Vehicle status and controls are ordered by <b>what a driver needs first</b>.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>Product designer, concept</dd></div><div><dt>Type</dt><dd>App redesign concept</dd></div><div><dt>Skills</dt><dd>UI design, mobile UX, wireframing, design systems</dd></div></dl>
+          </div>
+        </article>
+      <article class="w-card rv" aria-labelledby="w6" data-roles="design" data-name="Plantree">
+          <div class="w-head" id="w6"><small>06</small><span class="w-name"><span data-roll="">Plantree</span></span><span class="w-role">UI designer</span></div>
+          <div class="w-media"><img src="images/plantree.jpg" alt="" loading="lazy" draggable="false"></div>
+          <div class="w-info">
+            <p class="w-desc">An online nursery with product browsing, plant care and a <b>short path from discovery to purchase</b>.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>UI designer</dd></div><div><dt>Type</dt><dd>Online shop design</dd></div><div><dt>Skills</dt><dd>UI design, product cards, responsive layout</dd></div></dl>
+          </div>
+        </article>
+      <article class="w-card rv" aria-labelledby="w7" data-roles="developer" data-name="Movie Watchlist">
+          <a class="w-head" href="https://movie-watchlist-web.netlify.app/" target="_blank" rel="noopener" id="w7"><small>07</small><span class="w-name"><span data-roll="">Movie</span> <span data-roll="">Watchlist</span></span><span class="w-role">Developer</span></a>
+          <a aria-hidden="true" class="w-media" href="https://movie-watchlist-web.netlify.app/" target="_blank" rel="noopener" tabindex="-1"><img src="images/movie-watchlist.jpg" alt="" loading="lazy" draggable="false"></a>
+          <div class="w-info">
+            <p class="w-desc">A React app for searching films and saving them to a <b>watchlist or favourites</b>.</p>
+            <dl class="w-facts"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>Type</dt><dd>Web app</dd></div><div><dt>Skills</dt><dd>React, JavaScript, API integration</dd></div></dl>
+            <a class="w-link" href="https://movie-watchlist-web.netlify.app/" target="_blank" rel="noopener">View live <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <div class="band" aria-label="What I do: UX research, Product design, Development, Scrum, Product management"><div aria-hidden="true"><div class="band-row"><b>UX research</b> <i>●</i> <b>Product design</b> <i>●</i> <b>Development</b> <i>●</i> <b>Scrum</b> <i>●</i> <b>Product management</b> <i>●</i> </div><div class="band-row back"><b>Development</b> <i>●</i> <b>Scrum</b> <i>●</i> <b>Product management</b> <i>●</i> <b>UX research</b> <i>●</i> <b>Product design</b> <i>●</i> </div></div></div>
+
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <p class="label ab-top">About</p>
+      <div class="ab-stage">
+        <h2 class="ab-hello" id="aboutTitle" aria-label="Hi, I’m Deepanshu."><span class="l1" aria-hidden="true">Hi, I’m</span><span class="l2" aria-hidden="true">Deepanshu.</span></h2>
+        <figure class="portrait-col">
+          <div class="portrait" id="portrait">
+            <img id="portraitImg" src="images/portrait.jpg" alt="A pixel letter D, Deepanshu’s monogram" draggable="false">
+            <canvas id="inkMe" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="portrait-cap"><span class="t-mouse">Stir the tray. It develops again.</span><span class="t-touch">Tap to drop <span class="t-ink">ink</span><span class="t-dark">champagne</span>. Watch it develop.</span></figcaption>
+        </figure>
+      </div>
+      <div class="ab-copy">
+        <p class="ab-lead">I started in computer science in Indore, then moved to Mechelen to study digital experience design. So I sit on both sides of the handoff: I can run the interviews, draw the flows in Figma and write the React and the API behind them.</p>
+        <div class="ab-side">
+          <p>I care about reliable systems that feel clear from the user’s point of view, and about leaving behind interfaces and code a team can keep improving.</p>
+          <div class="ab-acts"><a class="pill" href="https://www.deepanshu.space/resume.pdf" target="_blank" rel="noopener">Résumé <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a><a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a><a class="pill" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv" id="experience" aria-labelledby="expTitle">
+    <div class="wrap">
+      <h2 class="cv-title" id="expTitle">Experience</h2>
+      <ol class="cv-list">
+        <li class="cv-row">
+          <p class="cv-date">Oct 2025 – Dec 2025</p>
+          <div class="cv-what"><h3>Full stack software engineer intern</h3><p class="cv-org">AppTweak, Brussels, Belgium</p></div>
+          <div class="cv-body">
+            <p>A SaaS product for mobile app analytics. I worked on product-facing React and Ruby on Rails features.</p>
+            <ul>
+              <li>Moved data fetching from Redux Saga to RTK Query.</li>
+              <li>Built and improved React components within the existing design patterns.</li>
+              <li>Took part in pull requests, code reviews and the team’s CI/CD workflow.</li>
+            </ul>
+            <p class="cv-tags">React, Ruby on Rails, Redux Toolkit, RTK Query, Storybook, Jira, Git</p></div>
+        </li>
+        <li class="cv-row">
+          <p class="cv-date">Jan 2020 – Jul 2021</p>
+          <div class="cv-what"><h3>Internet assessor</h3><p class="cv-org">Lionbridge</p></div>
+          <div class="cv-body"><p>Worked alongside my diploma in computer science.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cv" id="education" aria-labelledby="eduTitle">
+    <div class="wrap">
+      <h2 class="cv-title" id="eduTitle">Education</h2>
+      <ol class="cv-list">
+        <li class="cv-row">
+          <p class="cv-date">Feb 2022 – Jan 2026</p>
+          <div class="cv-what"><h3>International Digital Experience Design</h3><p class="cv-org">Thomas More University of Applied Sciences, Mechelen, Belgium</p></div>
+          <div class="cv-body">
+            <ul>
+              <li><b>Research</b> Qualitative, quantitative, market and user research.</li>
+              <li><b>Design</b> Ideation, wireframes and high-fidelity work in Figma.</li>
+              <li><b>Testing</b> Personas, user stories, user flows and usability tests.</li>
+              <li><b>Development</b> JavaScript, Vue, p5.js, Laravel, Express and Node.js.</li>
+              <li><b>Project management</b> Agile, Scrum, Kanban, Lean and Waterfall.</li>
+            </ul></div>
+        </li>
+        <li class="cv-row">
+          <p class="cv-date">Aug 2018 – Jul 2021</p>
+          <div class="cv-what"><h3>Diploma in Computer Science</h3><p class="cv-org">Sage University, Indore, India</p></div>
+          <div class="cv-body">
+            <ul>
+              <li><b>Programming</b> Java, C, problem solving and debugging.</li>
+              <li><b>Fundamentals</b> Data structures, algorithms, operating systems and networks.</li>
+              <li><b>Databases</b> SQL, relational concepts and data modelling.</li>
+              <li><b>Software engineering</b> SDLC, documentation and version control.</li>
+            </ul></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cv sk" id="skills" aria-labelledby="skTitle">
+    <div class="wrap">
+      <h2 class="cv-title" id="skTitle">Skills</h2>
+      <ul class="sk-rows">
+        <li class="sk-row"><h3>UX researcher</h3><div class="sk-body"><ul class="sk-list"><li>User research</li><li>Interviews</li><li>Personas</li><li>User journeys</li><li>Usability testing</li><li>Accessibility</li><li>WCAG</li></ul></div></li>
+        <li class="sk-row"><h3>Product designer</h3><div class="sk-body"><ul class="sk-list"><li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Design systems</li><li>Variables</li><li>Balsamiq</li></ul></div></li>
+        <li class="sk-row"><h3>Developer</h3><div class="sk-body"><h4>Front end</h4><ul class="sk-list"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>React Native</li><li>Redux Toolkit</li><li>Tailwind</li><li>Sass</li><li>Vite</li><li>Expo</li><li>Storybook</li></ul><h4>Back end</h4><ul class="sk-list"><li>Go</li><li>Laravel</li><li>Node.js</li><li>Express</li><li>Ruby on Rails</li><li>REST APIs</li></ul><h4>Data and infrastructure</h4><ul class="sk-list"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Prisma</li><li>Firebase</li><li>Docker</li><li>GitHub Actions</li></ul><h4>Testing</h4><ul class="sk-list"><li>TDD</li><li>Vitest</li><li>React Testing Library</li><li>Playwright</li><li>CI/CD</li><li>Code reviews</li></ul></div></li>
+        <li class="sk-row"><h3>Scrum master</h3><div class="sk-body"><ul class="sk-list"><li>Agile and Scrum</li><li>Sprint planning</li><li>Kanban boards</li><li>Jira</li><li>Task planning</li><li>Team collaboration</li></ul></div></li>
+        <li class="sk-row"><h3>Product manager</h3><div class="sk-body"><ul class="sk-list"><li>Requirement analysis</li><li>Mixpanel</li><li>AI prototyping</li><li>Prompt engineering</li><li>Workflow automation</li><li>LLM tools</li></ul></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="pool" id="contact" aria-labelledby="contactTitle">
+    <canvas id="inkFoot" aria-hidden="true"></canvas>
+    <div class="over">
+      <div class="pool-top">
+        <span class="name-stack" aria-hidden="true"><span>Deepanshu</span><span>Chaudhary</span></span>
+        <a class="top-link" href="#top"><span data-roll="">Back to top ↑</span></a>
+      </div>
+      <div class="foot-hero">
+        <h2 class="foot-title" id="contactTitle"><span class="ft-wrap"><span class="ft-ln"><span data-roll="">Let’s</span></span><span class="ft-ln"><span data-roll="">connect!</span></span></span></h2>
+        <div class="reach">
+          <div class="reach-row">
+            <span class="reach-k">Email</span>
+            <a class="reach-v" href="mailto:c7deepanshu@gmail.com">c7deepanshu@gmail.com</a>
+            <button type="button" class="pill pill-sm reach-act" id="copyMail" aria-label="Copy email address">Copy</button>
+          </div>
+          <div class="reach-row">
+            <span class="reach-k">LinkedIn</span>
+            <a class="reach-v" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">linkedin.com/in/deepanshuc7<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="pill pill-sm reach-act" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Open ↗</a>
+          </div>
+          <div class="reach-row">
+            <span class="reach-k">GitHub</span>
+            <a class="reach-v" href="https://github.com/deepanshuc7" target="_blank" rel="noopener">github.com/deepanshuc7<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="pill pill-sm reach-act" href="https://github.com/deepanshuc7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Open ↗</a>
+          </div>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="pool-foot">
+        <span class="city">Mechelen, Belgium</span>
+        <span class="hint" id="hintFoot" aria-hidden="true"><span class="hint-mouse">One more stir before you go?</span><span class="hint-touch">Tap for one more drop.</span></span>
+        <span class="foot-links"><a href="https://www.instagram.com/deepanshu.c7/" target="_blank" rel="noopener">Instagram</a><span>© 2026</span></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="js/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var rand = function (a, b) { return a + Math.random() * (b - a); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var motion = !root.classList.contains('still');
+  var listeners = [];
+  function onMotion(fn) { listeners.push(fn); }
+  var themeListeners = [];
+  function onTheme(fn) { themeListeners.push(fn); }
+  function isDark() { return root.classList.contains('dark'); }
+
+  /* ---------- animations switch (shared with the other pages through localStorage) ---------- */
+  /* ---------- buttons: give each pill a second copy of its label to roll to ---------- */
+  $$('.pill').forEach(function (b) {
+    var roll = document.createElement('span'); roll.className = 'pl-roll';
+    var a = document.createElement('span'), c = document.createElement('span');
+    Array.prototype.slice.call(b.childNodes).forEach(function (n) {
+      if (n.nodeType === 1 && n.classList.contains('sr-only')) return;
+      a.appendChild(n);
+    });
+    c.innerHTML = a.innerHTML; c.setAttribute('aria-hidden', 'true');
+    roll.appendChild(a); roll.appendChild(c);
+    b.insertBefore(roll, b.firstChild);
+  });
+  function setLabel(b, t) { $$('.pl-roll > span', b).forEach(function (s) { s.textContent = t; }); }
+  /* ...and let them lean toward the cursor */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('.pill, .bars, .top-link').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (!motion) return;
+        var r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  var motionBtn = $('#motionToggle'), motionBtns = $$('#motionToggle, #navMotion');
+  function setMotion(on, save) {
+    motion = on;
+    root.classList.toggle('still', !on);
+    motionBtns.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem('dc-motion', on ? '1' : '0'); } catch (e) {} }
+    listeners.forEach(function (fn) { fn(on); });
+  }
+  motionBtns.forEach(function (b) {
+    b.setAttribute('aria-pressed', motion ? 'true' : 'false');
+    b.addEventListener('click', function () { setMotion(!motion, true); });
+  });
+
+  /* ---------- dark mode (saved in localStorage as dc-theme, so other pages can pick it up) ----------
+     The new colour spills out of whichever switch you pressed, like the loading screen's drop. */
+  var themeBtn = $('#themeBtn'), themeToggle = $('#themeToggle'), themeMeta = $('meta[name="theme-color"]');
+  var bits = document.createElement('div'); bits.className = 'tgl-bits'; bits.setAttribute('aria-hidden', 'true'); document.body.appendChild(bits);
+  function paintTheme() {
+    var dark = isDark();
+    themeBtn.setAttribute('aria-checked', dark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0F0F11' : '#E9E9E6');
+    themeListeners.forEach(function (fn) { fn(dark); });
+  }
+  /* the splash: champagne glitter sprays up when it goes dark, ink drops fall when it goes light */
+  function burst(toDark) {
+    if (!motion || !Element.prototype.animate) return;
+    var knob = $('.tgl-knob', themeBtn);
+    knob.animate([{ scale: '1 1' }, { scale: '1.5 .7', offset: .35 }, { scale: '.86 1.14', offset: .7 }, { scale: '1 1' }], { duration: 720, easing: 'ease-out' });
+    var k = knob.getBoundingClientRect(), cx = k.left + k.width / 2 + (toDark ? 32 : -32), cy = k.top + k.height / 2;
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement('i'), a = rand(0, 6.283), dist = rand(26, 78);
+      var sz = toDark ? rand(2, 5) : rand(3, 8);
+      s.className = 'tgl-bit' + (toDark ? ' sv' + (i % 4 === 0 ? ' star' : '') : '');
+      if (toDark && i % 4 === 0) sz = rand(7, 11);
+      s.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz + 'px';
+      bits.appendChild(s);
+      var dx = Math.cos(a) * dist, dy = Math.sin(a) * dist * 0.8 - (toDark ? 18 : 6);
+      var c = 'translate(-50%,-50%) ';
+      var kf = toDark
+        ? [{ transform: c + 'scale(0)', opacity: 1 }, { transform: c + 'translate(' + dx + 'px,' + dy + 'px) scale(1) rotate(60deg)', opacity: 1, offset: .55 }, { transform: c + 'translate(' + dx * 1.25 + 'px,' + (dy * 1.25 - 6) + 'px) scale(0) rotate(120deg)', opacity: 0 }]
+        : [{ transform: c + 'scale(.3)', opacity: 1 }, { transform: c + 'translate(' + dx * 0.8 + 'px,' + (dy - 14) + 'px) scale(1)', opacity: 1, offset: .35 }, { transform: c + 'translate(' + dx + 'px,' + (dy + 46) + 'px) scale(.7)', opacity: 0 }];
+      s.animate(kf, { duration: rand(650, 1050), easing: toDark ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' }).onfinish = s.remove.bind(s);
+    }
+  }
+  function setTheme(dark, from) {
+    if (dark === isDark()) return;
+    try { localStorage.setItem('dc-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    function apply() { root.classList.toggle('dark', dark); paintTheme(); }
+    var b = from.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    if (from === themeBtn) {
+      var tr = $('.tgl-track', themeBtn).getBoundingClientRect(); x = tr.left + tr.width / 2; y = tr.top + tr.height / 2;
+      burst(dark);
+      /* a drop of the new colour lands in whichever pool is behind the switch */
+      [[inkTop, $('#top')], [inkFoot, $('#contact')]].forEach(function (pair) {
+        if (!pair[0]) return;
+        var hr = pair[1].getBoundingClientRect();
+        if (y > hr.top && y < hr.bottom) setTimeout(function () { pair[0].dropAt(x - hr.left - 40, y - hr.top - 40, 1.2); }, motion ? 260 : 0);
+      });
+    }
+    if (!motion || !document.startViewTransition) { apply(); return; }
+    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var t = document.startViewTransition(apply);
+    t.ready.then(function () {
+      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(function () {});
+  }
+  [themeBtn, themeToggle].forEach(function (b) { b.addEventListener('click', function () { setTheme(!isDark(), b); }); });
+  paintTheme();
+
+  /* the switch tucks away while you scroll down to read, and comes back when you scroll up or reach the end */
+  (function () {
+    var lastY = scrollY, acc = 0;
+    addEventListener('scroll', function () {
+      var y = scrollY, d = y - lastY; lastY = y;
+      acc = (d > 0) === (acc > 0) ? acc + d : d;
+      var end = y + innerHeight > document.documentElement.scrollHeight - 80;
+      if (y < 120 || end || acc < -40) themeBtn.classList.remove('tgl-away');
+      else if (acc > 40) themeBtn.classList.add('tgl-away');
+    }, { passive: true });
+  })();
+
+  /* ---------- menu: a full-screen sheet with its own name and close button ---------- */
+  var menu = $('#menu'), menuBtn = $('#menuBtn'), menuClose = $('#menuClose'), menuOpen = false;
+  function setMenu(open, focusBack) {
+    menuOpen = open; menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    if (open) { var a = $('nav a', menu); if (a) a.focus(); }
+    else if (focusBack) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', function () { setMenu(true); });
+  menuClose.addEventListener('click', function () { setMenu(false, true); });
+  menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !/^#/.test(a.getAttribute('href'))) setMenu(false, false); });
+  document.addEventListener('keydown', function (e) {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') { setMenu(false, true); return; }
+    if (e.key === 'Tab') {
+      var items = $$('a,button', menu);
+      var i = items.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+
+
+  /* ---------- folded nav: takes over once the header has scrolled away ---------- */
+  (function () {
+    var dock = $('#dock'), btn = $('#dockBtn'), links = $$('#dockLinks a'), hero = $('#top'), open = false;
+    if (!dock) return;
+    var wide = matchMedia('(min-width:861px)');
+    function setOpen(v, focusBtn) {
+      open = v; dock.classList.toggle('open', v);
+      btn.setAttribute('aria-expanded', String(v));
+      links.forEach(function (a) { a.tabIndex = v ? 0 : -1; });
+      if (!v && focusBtn) btn.focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', function () {
+      if (!wide.matches) { setOpen(false); setMenu(true); return; }   // phones: the full-screen menu
+      setOpen(!open);
+    });
+    links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') setOpen(false, true); });
+    document.addEventListener('pointerdown', function (e) { if (open && !dock.contains(e.target)) setOpen(false); });
+    function check() {
+      var past = hero ? hero.getBoundingClientRect().bottom < 60 : scrollY > innerHeight * .9;
+      dock.classList.toggle('in', past);
+      if (!past && open) setOpen(false);
+    }
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    check();
+  })();
+
+  /* ---------- landing on the right spot ----------
+     A #section in the address (like /#work) lands straight on it. And coming back to the homepage
+     from a case study (its "All projects" link, or the name) lands on the work reel with that
+     project in front of you, so nobody has to scroll past the hero and intro again. */
+  (function () {
+    var id = location.hash.slice(1), from = '';
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      if (!id && ref && ref.origin === location.origin && (!nav || nav.type === 'navigate')) {
+        var p = ref.pathname.replace(/\/(index\.html)?$/, '').split('/').pop().replace(/\.html$/, '');
+        if (p && p !== 'index') from = p;
+      }
+    } catch (e) {}
+    if (!id && !from) return;
+    function go() {
+      var t = document.getElementById(id || 'work'); if (!t) return;
+      var y = t.getBoundingClientRect().top + scrollY;
+      if (from) {
+        var card = $$('.w-card').filter(function (c) {
+          var a = $('.w-head', c); if (!a) return false;
+          var p = new URL(a.getAttribute('href') || '#', location.href).pathname.replace(/\/(index\.html)?$/, '').split('/').pop().replace(/\.html$/, '');
+          return p === from;
+        })[0];
+        if (card) {
+          y = card.getBoundingClientRect().top + scrollY - 24;
+        }
+      }
+      if (window.dcLenis) window.dcLenis.scrollTo(y, { immediate: true, force: true });
+      else scrollTo(0, y);
+    }
+    addEventListener('load', function () { setTimeout(go, 80); });
+    document.addEventListener('dc:loaded', go);
+  })();
+
+  /* ---------- smooth scrolling (Lenis). Skipped when animations are off. ---------- */
+  var lenis = null, lenisRaf = 0; window.dcLenis = null;
+  function startLenis() {
+    if (lenis || !window.Lenis || !motion) return;
+    lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true }); window.dcLenis = lenis;
+    (function raf(t) { if (!lenis) return; lenis.raf(t); lenisRaf = requestAnimationFrame(raf); })(performance.now());
+  }
+  function stopLenis() { if (!lenis) return; cancelAnimationFrame(lenisRaf); lenis.destroy(); lenis = null; window.dcLenis = null; }
+  startLenis();
+  onMotion(function (on) { if (on) startLenis(); else stopLenis(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1), t = id ? document.getElementById(id) : null;
+    if (!t) return;
+    e.preventDefault();
+    if (menuOpen) setMenu(false, false);
+    if (lenis) lenis.scrollTo(t, { offset: 0, duration: 1.4 });
+    else t.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+    if (id !== 'top') { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  });
+
+  /* ---------- ink in water ----------
+     Plain WebGL, no library.
+     Ink lives in a float texture. Each step carries it along a slow curl-noise flow, adds what the
+     cursor stirred in, and lets it fade. A second pass paints it as ink in milk.
+     makeInk() runs twice: once for the hero, once for the footer. */
+  var NOISE = 'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float noise(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);' +
+    'return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}';
+  var VS = 'attribute vec2 aPos;void main(){gl_Position=vec4(aPos,0.0,1.0);}';
+  var ADVECT = [
+    'precision highp float;',
+    'uniform sampler2D uPrev;uniform vec2 uRes;uniform float uTime;uniform float uAspect;uniform float uDecay;',
+    'uniform vec4 uMouse;uniform vec2 uMouseVel;uniform vec4 uDrops[4];uniform vec4 uDropVel[4];',
+    'uniform sampler2D uTarget;uniform float uPull;uniform float uFlow;uniform float uTAsp;',
+    'float tl(vec2 t){return dot(texture2D(uTarget,t).rgb,vec3(0.299,0.587,0.114));}',
+    'float tb(vec2 t,vec2 e){return (tl(t)*2.0+tl(t+vec2(e.x,e.y))+tl(t-vec2(e.x,e.y))+tl(t+vec2(e.x,-e.y))+tl(t-vec2(e.x,-e.y)))/6.0;}',
+    NOISE,
+    'float field(vec2 p){return noise(p*1.7+vec2(0.0,uTime*0.06))+0.5*noise(p*3.4-vec2(uTime*0.05,0.0));}',
+    'vec2 curl(vec2 p){float e=0.02;float a=field(p+vec2(0.0,e)),b=field(p-vec2(0.0,e));float c=field(p+vec2(e,0.0)),d=field(p-vec2(e,0.0));return vec2(a-b,-(c-d))/(2.0*e);}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/uRes;vec2 p=vec2(uv.x*uAspect,uv.y);',
+    '  vec2 vel=(curl(p*1.6)*0.0017+curl(p*4.2+7.0)*0.0005)*uFlow;float add=0.0;',
+    '  vec2 d=(uv-uMouse.xy)*vec2(uAspect,1.0);float f=exp(-dot(d,d)/(uMouse.w*uMouse.w));',
+    '  vel+=uMouseVel*f;add+=uMouse.z*f;',
+    '  for(int i=0;i<4;i++){vec4 dr=uDrops[i];if(dr.z<=0.0)continue;vec2 dd=(uv-dr.xy)*vec2(uAspect,1.0);float ff=exp(-dot(dd,dd)/(dr.w*dr.w));vel+=uDropVel[i].xy*ff;add+=dr.z*ff;}',
+    '  vec2 src=uv-vel;vec2 px=1.0/uRes;float c0=texture2D(uPrev,src).r;',
+    '  float blur=(texture2D(uPrev,src+vec2(px.x,0.0)).r+texture2D(uPrev,src-vec2(px.x,0.0)).r+texture2D(uPrev,src+vec2(0.0,px.y)).r+texture2D(uPrev,src-vec2(0.0,px.y)).r)*0.25;',
+    '  float ink=mix(c0,blur,0.012*uFlow);ink=ink*uDecay+add;',
+    /* portrait mode: ink slowly floods a soft, uneven pool. It spreads fastest next to ink that's already
+       there, so it blooms out from the first drops instead of fading in evenly. */
+    '  if(uPull>0.0){',
+    '    float fall=smoothstep(0.52,0.16,length((uv-vec2(0.5,0.53))*vec2(1.0,1.12))+(noise(uv*2.4+uTime*0.04)-0.5)*0.3);',
+    '    ink=mix(ink,fall*1.2,uPull*(0.08+4.0*blur));}',
+    '  gl_FragColor=vec4(clamp(ink,0.0,2.0),0.0,0.0,1.0);',
+    '}'
+  ].join('\n');
+  var DISPLAY = [
+    'precision highp float;',
+    'uniform sampler2D uInk;uniform vec2 uRes;uniform float uVig;uniform sampler2D uPhoto;uniform float uPortrait;uniform float uAsp;uniform float uPAsp;',
+    'uniform float uDark;uniform float uTime;uniform float uPx;uniform float uFlow;',
+    NOISE,
+    'float den(vec2 t){return texture2D(uInk,t).r;}',
+    'float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}',
+    /* the same current the simulation uses, so the glitter can drift along with the glitter */
+    'float field(vec2 p){return noise(p*1.7+vec2(0.0,uTime*0.06))+0.5*noise(p*3.4-vec2(uTime*0.05,0.0));}',
+    'vec2 curl(vec2 p){float e=0.02;float a=field(p+vec2(0.0,e)),b=field(p-vec2(0.0,e));float c=field(p+vec2(e,0.0)),d=field(p-vec2(e,0.0));return vec2(a-b,-(c-d))/(2.0*e);}',
+    /* one layer of glitter. A grid of tiny cells (about 2px), each may hold one flake. The flake
+       only exists if the glitter here is dense enough, so thin glitter is a sparse sprinkle and thick
+       glitter is packed. Every flake has its own brightness and flickers on its own clock, and it
+       flashes when the moving surface tilts it toward the light. */
+    'const vec3 LH=vec3(-0.247,0.329,0.911);',   /* halfway between the light and your eye */
+    'float glit(vec2 q,float seed,float dens,vec3 n){',
+    '  vec2 gp=q*uRes/max(uPx*1.7,2.2);vec2 c=floor(gp)+seed;vec2 f=fract(gp)-0.5;',
+    '  float r1=h1(c),r2=h1(c+17.31),r3=h1(c+43.7);',
+    '  if(r1>dens)return 0.0;',
+    '  vec2 o=(vec2(r2,r3)-0.5)*0.4;',
+    '  float dm=1.0-smoothstep(0.1,0.42,length(f-o));',
+    '  float tw=pow(0.5+0.5*sin(uTime*(1.1+r3*4.0)+r1*90.0),12.0);',
+    '  vec3 fN=normalize(n+vec3((r2-0.5)*2.2,(r3-0.5)*2.2,0.0));',
+    '  float hit=pow(max(dot(fN,LH),0.0),140.0);',
+    '  return dm*(0.3+0.55*r2+tw*1.5+hit*2.6);',
+    '}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/uRes;float d=den(uv);vec2 e=1.5/uRes;',
+    '  float gx=den(uv+vec2(e.x,0.0))-den(uv-vec2(e.x,0.0));',
+    '  float gy=den(uv+vec2(0.0,e.y))-den(uv-vec2(0.0,e.y));',
+    '  float edge=clamp(length(vec2(gx,gy))*6.0,0.0,1.0);',
+    '  float asp=uRes.x/uRes.y;',
+    '  if(uDark>0.5){',
+    /* ---- dark mode: champagne glitter suspended in the water ---- */
+    '    vec3 night=vec3(0.059,0.059,0.067);',   /* the dark page background */
+    '    night+=0.016*(1.0-smoothstep(0.1,0.85,length(uv-0.5)*1.3))*uVig;',
+    '    night+=(noise(uv*vec2(asp,1.0)*300.0)-0.5)*0.01*uVig;',
+    '    vec2 p=vec2(uv.x*asp,uv.y);',
+    '    vec2 vel=(curl(p*1.6)*0.0017+curl(p*4.2+7.0)*0.0005)*uFlow*36.0;',   /* screen widths per second, a touch slower than the ink */
+    '    vec3 n=normalize(vec3(-gx*3.0,-gy*3.0,0.4));',   /* how the glitter is tilted right here: changes as it flows */
+    /* two layers of glitter take turns: each one drifts with the current for a second, then fades out
+       and comes back fresh while the other takes over, so the flakes travel without ever smearing */
+    '    float T=0.7;float ph=uTime/T;float pa=fract(ph),pb=fract(ph+0.5);',
+    '    float wa=1.0-abs(2.0*pa-1.0),wb=1.0-wa;',
+    '    float sa=mod(floor(ph),61.0)*7.13,sb=mod(floor(ph+0.5),61.0)*7.13+311.7;',
+    '    vec2 qa=uv-vel*pa*T,qb=uv-vel*pb*T;',
+    '    float cover=1.0-exp(-d*2.0);',
+    '    vec3 tint=vec3(0.96,0.85,0.64);',   /* champagne: pale warm gold. Bright flashes clip toward white, like real sparkle */
+    '    float dens=cover*0.78;',
+    '    float g=glit(qa,sa,dens,n)*wa+glit(qb,sb,dens,n)*wb;',
+    '    vec3 col=night+tint*cover*0.075+tint*g;',   /* a faint glow so the cloud holds together, then the flakes */
+    /* the portrait develops in glitter: more flakes where the photo is light */
+    '    if(uPortrait>0.5){float s=uAsp/uPAsp;vec2 t=uv;if(s<1.0)t.x=0.5+(t.x-0.5)*s;else t.y=0.5+(t.y-0.5)/s;',
+    '      float l=dot(texture2D(uPhoto,t).rgb,vec3(0.299,0.587,0.114));l=smoothstep(0.06,0.92,l);',
+    '      float dev=smoothstep(0.08,0.85,d);float pd=dev*(0.06+0.86*l);',
+    '      float g2=glit(qa,sa,pd,n)*wa+glit(qb,sb,pd,n)*wb;',
+    '      col=night+tint*l*dev*0.34+tint*g2*0.85;}',
+    '    gl_FragColor=vec4(col,1.0);return;',
+    '  }',
+    '  vec3 milk=vec3(0.914,0.914,0.902);',   /* the page background, so the pool melts into the page */
+    '  milk-=0.025*smoothstep(0.35,1.0,length(uv-0.5)*1.3)*uVig;',
+    '  milk+=(noise(uv*vec2(uRes.x/uRes.y,1.0)*300.0)-0.5)*0.012*uVig;',
+    '  vec3 thin=vec3(0.36,0.40,0.50);vec3 thick=vec3(0.05,0.05,0.07);',
+    '  float cover=1.0-exp(-d*2.3);vec3 ink=mix(thin,thick,smoothstep(0.15,0.9,d));',
+    '  vec3 col=mix(milk,ink,cover);col-=edge*0.08*(1.0-cover*0.6);',
+    /* darkroom print: where the ink has reached, the photo shows through as a two-tone ink print */
+    '  if(uPortrait>0.5){float s=uAsp/uPAsp;vec2 t=uv;if(s<1.0)t.x=0.5+(t.x-0.5)*s;else t.y=0.5+(t.y-0.5)/s;',
+    '    float l=dot(texture2D(uPhoto,t).rgb,vec3(0.299,0.587,0.114));l=smoothstep(0.06,0.92,l);',
+    '    vec3 print=mix(vec3(0.07,0.075,0.1),milk,l);',
+    '    float dev=smoothstep(0.08,0.85,d);',
+    '    col=mix(milk,print,dev);',
+    '    col-=vec3(0.16,0.15,0.12)*edge*(1.0-dev*0.7);}',
+    '  gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n');
+
+  function makeInk(canvas, host, seeds, hint, o) {
+    o = o || {};
+    var opts = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false };
+    var gl = canvas.getContext('webgl2', opts), gl2 = !!gl;
+    if (!gl) gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
+    if (!gl) return null;
+
+    function compile(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+      return s;
+    }
+    function program(fs) {
+      var v = compile(gl.VERTEX_SHADER, VS), f = compile(gl.FRAGMENT_SHADER, fs);
+      if (!v || !f) return null;
+      var p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'aPos'); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (var i = 0; i < n; i++) { var info = gl.getActiveUniform(p, i); u[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, info.name); }
+      return { p: p, u: u };
+    }
+    var advect = program(ADVECT), display = program(DISPLAY);
+    /* the photo the portrait settles into (only used in portrait mode) */
+    var target = null, tAsp = 1, dummy = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, dummy); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+    function setTarget(img) {
+      target = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, target);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }
+      catch (e) { gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); target = null; return; }   /* opened from a folder (file://): the photo can't go into WebGL, so the plain ink runs instead */
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      tAsp = img.naturalWidth / img.naturalHeight;
+    }
+    if (o.target) {
+      if (o.target.complete && o.target.naturalWidth) setTarget(o.target);
+      else o.target.addEventListener('load', function () { setTarget(o.target); });
+    }
+    if (!advect || !display) return null;
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    function makeTarget(w, h, f) {
+      var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, f.internal, w, h, 0, f.format, f.type, null);
+      var fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { tex: tex, fb: fb, ok: ok };
+    }
+    /* pick the best texture format this device can render into */
+    var formats = [];
+    if (gl2) {
+      if (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')) formats.push({ internal: gl.RGBA16F, format: gl.RGBA, type: gl.HALF_FLOAT, decay: 0.9978 });
+      formats.push({ internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, decay: 0.975 });
+    } else {
+      var hf = gl.getExtension('OES_texture_half_float'); gl.getExtension('OES_texture_half_float_linear');
+      if (hf) formats.push({ internal: gl.RGBA, format: gl.RGBA, type: hf.HALF_FLOAT_OES, decay: 0.9978 });
+      formats.push({ internal: gl.RGBA, format: gl.RGBA, type: gl.UNSIGNED_BYTE, decay: 0.975 });
+    }
+    var fmt = null;
+    for (var fi = 0; fi < formats.length; fi++) { var test = makeTarget(4, 4, formats[fi]); gl.deleteTexture(test.tex); gl.deleteFramebuffer(test.fb); if (test.ok) { fmt = formats[fi]; break; } }
+    if (!fmt) return null;
+
+    var SIM = o.sim || 0.55, A = null, B = null, W = 0, H = 0, simW = 0, simH = 0, dpr = 1;
+    function build() {
+      var r = host.getBoundingClientRect();
+      W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      simW = Math.max(2, Math.floor(W * SIM)); simH = Math.max(2, Math.floor(H * SIM));
+      [A, B].forEach(function (t) { if (t) { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fb); } });
+      A = makeTarget(simW, simH, fmt); B = makeTarget(simW, simH, fmt);
+    }
+    build();
+
+    var drops = [], mouse = { x: -1, y: -1, px: -1, py: -1, inside: false, down: false }, lastTouch = -10, nextDrop = 0, simTime = 0;
+    function drop(x, y, amt, vx, vy) {
+      drops.push({ x: x, y: y, amt: amt, vx: vx == null ? rand(-0.004, 0.004) : vx, vy: vy == null ? rand(-0.006, -0.002) : vy, life: 1 });
+      if (drops.length > 4) drops.shift();
+    }
+    var DV = new Float32Array(16), DVEL = new Float32Array(16);
+    function step(auto) {
+      simTime += 1 / 60;
+      var t = simTime;
+      if (auto && o.auto !== false && t > nextDrop) { nextDrop = t + rand(2.2, 3.6); if (t - lastTouch > 2.5) drop(rand(0.15, 0.85), rand(0.2, 0.8), rand(0.5, 0.9)); }
+      var mvx = 0, mvy = 0, amount = 0, radius = (mouse.down ? 0.035 : 0.016) * (o.radius || 1);
+      if (mouse.inside && mouse.px >= 0) {
+        mvx = (mouse.x - mouse.px) / W; mvy = -(mouse.y - mouse.py) / H;
+        amount = (mouse.down ? 0.09 : 0.035 * Math.min(1, Math.hypot(mvx, mvy) * 40)) * (o.stir == null ? 1 : o.stir);
+      }
+      mouse.px = mouse.x; mouse.py = mouse.y;
+      for (var i = 0; i < 4; i++) {
+        var d = drops[i];
+        if (d) {
+          d.life -= 0.02; d.x += d.vx * 0.4; d.y += d.vy * 0.4;
+          DV.set([d.x, d.y, Math.max(0, d.life) * d.amt * 0.16, 0.018 + (1 - d.life) * 0.022], i * 4);
+          DVEL.set([d.vx, d.vy, 0, 0], i * 4);
+        } else { DV.set([0, 0, 0, 0.01], i * 4); DVEL.set([0, 0, 0, 0], i * 4); }
+      }
+      drops = drops.filter(function (d) { return d.life > 0; });
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, B.fb);
+      gl.viewport(0, 0, simW, simH);
+      gl.useProgram(advect.p);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex);
+      var u = advect.u;
+      gl.uniform1i(u.uPrev, 0);
+      gl.uniform2f(u.uRes, simW, simH);
+      gl.uniform1f(u.uTime, t);
+      gl.uniform1f(u.uAspect, W / H);
+      gl.uniform1f(u.uDecay, o.decay || fmt.decay);
+      gl.uniform1f(u.uFlow, o.flow == null ? 1 : o.flow);
+      gl.uniform1f(u.uPull, target ? (o.pull || 0.03) : 0);
+      gl.uniform1f(u.uTAsp, tAsp);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, target || dummy); gl.uniform1i(u.uTarget, 1);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniform4f(u.uMouse, mouse.x / W, 1 - mouse.y / H, amount, radius);
+      gl.uniform2f(u.uMouseVel, clamp(mvx, -0.03, 0.03) * (o.push || 0.8), clamp(mvy, -0.03, 0.03) * (o.push || 0.8));
+      gl.uniform4fv(u.uDrops, DV);
+      gl.uniform4fv(u.uDropVel, DVEL);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      var s = A; A = B; B = s;
+    }
+    function draw() {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(display.p);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex);
+      gl.uniform1i(display.u.uInk, 0);
+      gl.uniform2f(display.u.uRes, canvas.width, canvas.height);
+      gl.uniform1f(display.u.uVig, o.target ? 0 : 1);
+      gl.uniform1f(display.u.uPortrait, target ? 1 : 0);
+      gl.uniform1f(display.u.uAsp, W / H); gl.uniform1f(display.u.uPAsp, tAsp);
+      gl.uniform1f(display.u.uDark, isDark() ? 1 : 0);
+      gl.uniform1f(display.u.uTime, simTime);
+      gl.uniform1f(display.u.uPx, dpr);
+      gl.uniform1f(display.u.uFlow, o.flow == null ? 1 : o.flow);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, target || dummy); gl.uniform1i(display.u.uPhoto, 1);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    /* with animations off, run the flow ahead to a settled frame and hold it */
+    function settle(n) { for (var i = 0; i < n; i++) step(false); draw(); }
+
+    var raf = 0, last = 0, acc = 0, visible = false;
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; acc += dt;
+      var n = 0;
+      while (acc >= 1 / 60 && n < 3) { step(true); acc -= 1 / 60; n++; }
+      if (n) draw();
+    }
+    function start() { if (raf || !motion || !visible || document.hidden) return; last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+    seeds.forEach(function (s) { drop(s[0], s[1], s[2], s[3], s[4]); });
+    settle(motion ? 20 : 160);
+
+    onMotion(function (on) { if (on) start(); else { stop(); draw(); } });
+    onTheme(draw);   /* repaint straight away, even when animations are off */
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); else stop(); }).observe(host);
+    else { visible = true; start(); }
+
+    var lastW = W, lastH = H, rt;
+    addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        var r = host.getBoundingClientRect();
+        if (Math.round(r.width) === lastW && Math.abs(r.height - lastH) < 140) return; /* ignore mobile address bar jumps */
+        build(); lastW = W; lastH = H;
+        drop(0.5, 0.5, 0.9, 0, 0);
+        settle(motion ? 10 : 120);
+      }, 150);
+    });
+
+    function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, r: r }; }
+    var hintGone = false;
+    function hideHint() { if (hintGone || !hint) return; hintGone = true; setTimeout(function () { hint.classList.add('gone'); }, 2500); }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !visible) return;
+      var p = pos(e);
+      mouse.inside = p.x > 0 && p.y > 0 && p.x < p.r.width && p.y < p.r.height;
+      if (mouse.px < 0 || !mouse.inside) { mouse.px = p.x; mouse.py = p.y; }
+      mouse.x = p.x; mouse.y = p.y;
+      if (mouse.inside) { lastTouch = simTime; hideHint(); }
+    }, { passive: true });
+    host.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('a,button')) return;
+      var p = pos(e);
+      lastTouch = simTime; hideHint();
+      if (e.pointerType !== 'touch') mouse.down = true;
+      drop(p.x / W, 1 - p.y / H, 1.2, 0, 0);
+      if (!motion) settle(50);
+    });
+    addEventListener('pointerup', function () { mouse.down = false; });
+
+    return {
+      dropAt: function (x, y, amt) { drop(x / W, 1 - y / H, amt, rand(-0.002, 0.002), rand(-0.002, 0.002)); if (!motion) settle(40); }
+    };
+  }
+
+  /* ---------- reveals: anything with .rv opens once, the first time it scrolls into view ---------- */
+  (function () {
+    var els = $$('.rv');
+    /* project pictures start as blank paper. Ink blooms across, then thins out and leaves the picture */
+    if (motion) $$('.w-card .w-media').forEach(function (m) { var c = document.createElement('canvas'); c.className = 'w-ink'; m.appendChild(c); m.parentNode.classList.add('ink'); });
+    function rgb(v) { var p = document.createElement('i'); p.style.color = 'var(' + v + ')'; root.appendChild(p); var c = getComputedStyle(p).color.match(/[\d.]+/g).slice(0, 3).map(function (n) { return n / 255; }); p.remove(); return c; }
+    function inkOpen(c) {
+      var r = c.getBoundingClientRect(), gl = c.getContext('webgl', { premultipliedAlpha: false, antialias: false });
+      if (!gl) { c.remove(); return; }
+      c.width = Math.max(2, r.width * 0.8); c.height = Math.max(2, r.height * 0.8); gl.viewport(0, 0, c.width, c.height);
+      function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+      var P = gl.createProgram();
+      gl.attachShader(P, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+      gl.attachShader(P, sh(gl.FRAGMENT_SHADER, [
+        'precision highp float;uniform vec2 R;uniform float T,S;uniform vec3 P,K;',
+        'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+        'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+        'float b(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+17.1;a*=.5;}return v;}',
+        'void main(){vec2 u=gl_FragCoord.xy/R;float A=R.x/R.y;vec2 q=u*vec2(A,1.);',
+        '  vec2 w=vec2(b(q*2.+S),b(q*2.+S+5.2))-.5;vec2 z=q+w*.9;float d=9.;',
+        '  for(int i=0;i<3;i++){vec2 c=vec2(h(vec2(S,float(i)*1.7)),h(vec2(float(i)*2.3,S+3.)));d=min(d,length(z-(c*.7+.15)*vec2(A,1.)));}',
+        '  float s=T*2.1-d/max(A,1.)*1.1-.32;',                          /* below 0: paper. around 0: ink. above: picture */
+        '  float t=pow(1.-abs(b(z*4.+T*.6)*2.-1.),4.);',                  /* fine threads where the ink folds */
+        '  float al=1.-smoothstep(.02,.42,s-t*.22);if(T>=1.)al=0.;',
+        '  gl_FragColor=vec4(mix(P,K,smoothstep(-.3,-.02,s+t*.08)),al);}'].join('\n')));
+      gl.linkProgram(P);
+      if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { c.remove(); return; }
+      gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var at = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+      var U = function (k) { return gl.getUniformLocation(P, k); }, T = U('T');
+      gl.uniform2f(U('R'), c.width, c.height); gl.uniform1f(U('S'), rand(1, 40)); gl.uniform3fv(U('P'), rgb('--bg'));
+      gl.uniform3fv(U('K'), isDark() ? [0.85, 0.74, 0.53] : [0.06, 0.06, 0.08]);
+      var t0 = performance.now();
+      (function go() {
+        var t = Math.min(1, (performance.now() - t0) / 2100);
+        gl.uniform1f(T, t); gl.drawArrays(gl.TRIANGLES, 0, 3); c.style.background = 'none';
+        if (t < 1) requestAnimationFrame(go); else { var x = gl.getExtension('WEBGL_lose_context'); c.remove(); if (x) x.loseContext(); }
+      })();
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('seen'); }); return; }
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var cv = $('.w-ink', e.target);
+        e.target.classList.add('seen'); if (cv) inkOpen(cv);
+      });
+    }, { threshold: 0.18 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  var inkTop = makeInk($('#inkTop'), $('#top'), [[0.36, 0.6, 0.9, 0.004, -0.002], [0.66, 0.4, 0.7, -0.003, 0.003]], $('#hintTop'));
+  /* About: my photo develops like a darkroom print as the ink spreads. Stirring wipes it back to paper for a moment. */
+  var portraitImg = $('#portraitImg');
+  if (makeInk($('#inkMe'), $('#portrait'), [[0.42, 0.62, 1.2, 0.001, -0.001], [0.6, 0.42, 1.0, -0.001, 0.001], [0.48, 0.3, 0.8, 0, 0.001]], null, { target: portraitImg, pull: 0.012, flow: 0.45, auto: false, stir: -1.4, decay: 1, radius: 3.2, push: 2.6, sim: 0.6 })) $('#portrait').classList.add('gl');
+  var inkFoot = makeInk($('#inkFoot'), $('#contact'), [[0.22, 0.7, 0.9, 0.003, -0.003], [0.8, 0.3, 0.8, -0.004, 0.002], [0.5, 0.12, 0.6, 0, 0.003]], $('#hintFoot'));
+
+  /* ---------- the title in the middle of the ink ----------
+     Five roles, in the order a product gets made. To change them, edit WORDS:
+     one entry per role, one string per line. HOLD is how long each stays up (ms).
+     Every switch uses a different effect. */
+  (function () {
+    var roleEl = $('#role'), hero = $('#top');
+    var WORDS = [['UX', 'researcher'], ['Product', 'designer'], ['Developer'], ['Scrum', 'master'], ['Product', 'manager']];
+    var HOLD = [2800, 2800, 2800, 2800, 2800];
+    var wi = 0, fx = 0, timer = 0;
+    var GLYPHS = '<>/{}[]=+*#_01;:';
+
+    function layer(w, cls) {
+      var s = document.createElement('span'); s.className = 'role-layer' + (cls ? ' ' + cls : '');
+      w.forEach(function (word) {
+        var ln = document.createElement('span'); ln.className = 'ln';
+        for (var i = 0; i < word.length; i++) { var l = document.createElement('span'); l.className = 'rl'; l.textContent = word[i]; ln.appendChild(l); }
+        s.appendChild(ln);
+      });
+      return s;
+    }
+    function letters(el) { return Array.prototype.slice.call(el.querySelectorAll('.rl')); }
+    function clean(w) { roleEl.innerHTML = ''; roleEl.appendChild(layer(w)); }
+    function nudgeInk() {
+      if (!inkTop) return;
+      var r = roleEl.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      inkTop.dropAt(r.left - h.left + r.width * rand(0.2, 0.8), r.top - h.top + r.height * rand(0.3, 0.7), 0.9);
+    }
+    /* 1. the letters soak into the water and the new ones come back into focus */
+    function bleed(from, to, done) {
+      letters(from).forEach(function (l) {
+        l.animate([{ filter: 'blur(0px)', opacity: 1, transform: 'none' }, { filter: 'blur(24px)', opacity: 0, transform: 'translateY(' + rand(-30, 30) + 'px) scale(1.4)' }],
+          { duration: 800, delay: rand(0, 300), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      });
+      var nl = layer(to); roleEl.appendChild(nl);
+      letters(nl).forEach(function (l) {
+        l.animate([{ filter: 'blur(24px)', opacity: 0, transform: 'scale(1.4)' }, { filter: 'blur(0px)', opacity: 1, transform: 'none' }],
+          { duration: 1000, delay: 560 + rand(0, 360), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      });
+      setTimeout(function () { clean(to); done(); }, 2000);
+    }
+    /* 2. it decodes like it's being compiled */
+    function decode(from, to, done) {
+      var nl = layer(to); roleEl.innerHTML = ''; roleEl.appendChild(nl);
+      var L = letters(nl), plan = [], end = 0, word = to.join('');
+      L.forEach(function (l, i) { var r = 260 + i * 48 + rand(0, 200); plan.push(r); end = Math.max(end, r); });
+      var t0 = performance.now();
+      (function tick() {
+        var t = performance.now() - t0;
+        L.forEach(function (l, i) { l.textContent = t < plan[i] ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : word[i]; l.style.opacity = t < plan[i] ? 0.55 : 1; });
+        if (t < end + 30) setTimeout(tick, 45); else { clean(to); done(); }
+      })();
+    }
+    /* 3. each letter rolls up like a split-flap board */
+    function roll(from, to, done) {
+      from.classList.add('clip');
+      letters(from).forEach(function (l, i) {
+        l.animate([{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 620, delay: i * 30, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+      });
+      var nl = layer(to, 'clip'); roleEl.appendChild(nl);
+      var L = letters(nl);
+      L.forEach(function (l, i) {
+        l.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 700, delay: 160 + i * 30, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'backwards' });
+      });
+      setTimeout(function () { clean(to); done(); }, 160 + L.length * 30 + 760);
+    }
+    /* 4. the two lines slide apart off the edges, the new ones slide in from the other side */
+    function split(from, to, done) {
+      var ls = from.querySelectorAll('.ln');
+      ls.forEach(function (ln, k) {
+        ln.animate([{ transform: 'none', letterSpacing: '-.02em', opacity: 1 }, { transform: 'translateX(' + (k ? 60 : -60) + 'vw)', letterSpacing: '.3em', opacity: 0 }],
+          { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+      });
+      var nl = layer(to); roleEl.appendChild(nl);
+      nl.querySelectorAll('.ln').forEach(function (ln, k) {
+        ln.animate([{ transform: 'translateX(' + (k ? -60 : 60) + 'vw)', letterSpacing: '.3em', opacity: 0 }, { transform: 'none', letterSpacing: '-.02em', opacity: 1 }],
+          { duration: 1100, delay: 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+      });
+      setTimeout(function () { clean(to); done(); }, 1550);
+    }
+    var EFFECTS = [roll, bleed, split, decode];
+
+    function next() {
+      var from = $('.role-layer', roleEl);
+      wi = (wi + 1) % WORDS.length;
+      var to = WORDS[wi];
+      if (!motion || !Element.prototype.animate) { clean(to); schedule(HOLD[wi] + 800); return; }
+      nudgeInk();
+      var fn = EFFECTS[fx]; fx = (fx + 1) % EFFECTS.length;
+      fn(from, to, function () { schedule(HOLD[wi]); });
+    }
+    function schedule(ms) { clearTimeout(timer); timer = setTimeout(next, ms); }
+    clean(WORDS[0]);
+    /* if the loading screen is up, hold the title back until it has lifted */
+    var waiting = root.classList.contains('loading');
+    if (waiting) letters(roleEl).forEach(function (l) { l.style.opacity = 0; });
+    function intro() {
+    letters(roleEl).forEach(function (l) { l.style.opacity = ''; });
+    if (motion && Element.prototype.animate) {
+      letters(roleEl).forEach(function (l, i) {
+        l.animate([{ opacity: 0, transform: 'translateY(40%)', filter: 'blur(16px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }], { duration: 1200, delay: 300 + i * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      });
+      schedule(HOLD[0] + 1200);
+    } else schedule(HOLD[0]);
+    }
+    if (waiting) document.addEventListener('dc:loaded', intro, { once: true }); else intro();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(HOLD[wi]); });
+
+    /* letters lift away from the cursor a little, like they're floating on the water */
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      var mx = -1e4, my = -1e4, raf = 0;
+      hero.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(lift); });
+      hero.addEventListener('pointerleave', function () { mx = my = -1e4; if (!raf) raf = requestAnimationFrame(lift); });
+      function lift() {
+        raf = 0;
+        if (!motion) return;
+        var fs = parseFloat(getComputedStyle(roleEl).fontSize);
+        letters(roleEl).forEach(function (l) {
+          var b = l.getBoundingClientRect(), dx = b.left + b.width / 2 - mx, dy = b.top + b.height / 2 - my;
+          var d = Math.sqrt(dx * dx + dy * dy), k = Math.exp(-d * d / (fs * fs * 1.6));
+          l.style.translate = (dx / (d + 1) * k * fs * 0.08).toFixed(1) + 'px ' + (-k * fs * 0.14).toFixed(1) + 'px';
+        });
+      }
+    }
+  })();
+
+  /* the big footer letters lift away from the cursor, same as the hero title */
+  (function () {
+    var pool = document.querySelector('#contact');
+    if (!pool || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var mx = -1e4, my = -1e4, raf = 0;
+    pool.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(lift); });
+    pool.addEventListener('pointerleave', function () { mx = my = -1e4; if (!raf) raf = requestAnimationFrame(lift); });
+    function lift() {
+      raf = 0;
+      if (document.documentElement.classList.contains('still')) return;
+      var L = pool.querySelectorAll('.foot-title .ch'); if (!L.length) return;
+      var fs = parseFloat(getComputedStyle(L[0]).fontSize);
+      Array.prototype.forEach.call(L, function (l) {
+        var b = l.getBoundingClientRect(), dx = b.left + b.width / 2 - mx, dy = b.top + b.height / 2 - my;
+        var d = Math.sqrt(dx * dx + dy * dy), k = Math.exp(-d * d / (fs * fs * 1.6));
+        l.style.translate = (dx / (d + 1) * k * fs * 0.08).toFixed(1) + 'px ' + (-k * fs * 0.14).toFixed(1) + 'px';
+      });
+    }
+  })();
+
+  /* ---------- scroll-driven bits: intro words, the work showcase, the photo ---------- */
+  var statement = $('#statement'), words = [];
+  Array.prototype.slice.call(statement.childNodes).forEach(function (n) {
+    if (n.nodeType === 3) {
+      var frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'); w.className = 'w'; w.textContent = part; frag.appendChild(w); words.push(w);
+      });
+      statement.replaceChild(frag, n);
+    } else if (n.nodeType === 1) {
+      var w = document.createElement('span'); w.className = 'w'; statement.replaceChild(w, n); w.appendChild(n); words.push(w);
+    }
+  });
+  var intro = $('#intro'), introBar = $('#introBar');
+
+  function update() {
+    var vh = innerHeight;
+    /* intro: words fill in as you scroll through the pinned section */
+    var r = intro.getBoundingClientRect();
+    var p = motion ? clamp(-r.top / Math.max(1, r.height - vh), 0, 1) : 1;
+    var k = clamp(p / 0.8, 0, 1) * (words.length + 1);
+    words.forEach(function (w, i) {
+      var o = clamp(k - i, 0, 1);
+      w.style.opacity = motion ? (0.14 + o * 0.86).toFixed(3) : '';
+      var m = w.querySelector('.mk'); if (m) m.classList.toggle('on', o > 0.95);
+    });
+    introBar.style.setProperty('--p', p.toFixed(3));
+
+  }
+
+  var queued = false;
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  onMotion(queue);
+  update();
+
+  /* ---------- "Let's connect!" letters roll on hover ---------- */
+  $$('[data-roll]').forEach(function (a) {
+    var text = a.textContent; a.textContent = '';
+    var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text; a.appendChild(sr);
+    var r = document.createElement('span'); r.className = 'roll'; r.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < text.length; i++) { var c = document.createElement('span'); c.className = 'ch'; c.style.setProperty('--i', i); c.textContent = text[i]; r.appendChild(c); }
+    a.appendChild(r);
+  });
+
+  /* ---------- work: filter the reel by role ----------
+     Cards carry data-roles. Picking a role hides the rest, renumbers the counter. */
+  (function () {
+    var btns = $$('.w-filter'), cards = $$('.w-card'), live = $('#wLive'), tot = $('#wTot');
+    if (!btns.length) return;
+    btns.forEach(function (b) {
+      var r = b.dataset.role, n = r === 'all' ? cards.length : cards.filter(function (c) { return c.dataset.roles.split(' ').indexOf(r) > -1; }).length;
+      var count = b.querySelector('b'); if (count) count.textContent = n;
+    });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = b.dataset.role, shown = [];
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          var on = r === 'all' || c.dataset.roles.split(' ').indexOf(r) > -1;
+          c.hidden = !on;
+          if (on) shown.push(c.dataset.name || '');
+        });
+        if (tot) tot.textContent = String(shown.length).padStart(2, '0');
+        if (live) live.textContent = 'Showing ' + shown.length + (shown.length === 1 ? ' project: ' : ' projects: ') + shown.filter(Boolean).join(', ') + '.';
+      });
+    });
+  })();
+
+  /* ---------- copy email ---------- */
+  var copyBtn = $('#copyMail'), copyStatus = $('#copyStatus');
+  copyBtn.addEventListener('click', function () {
+    var addr = 'c7deepanshu@gmail.com';
+    function done(ok) {
+      copyStatus.textContent = ok ? 'Copied to your clipboard.' : 'Couldn’t copy. The address is ' + addr + '.';
+      if (ok) { setLabel(copyBtn, 'Copied'); setTimeout(function () { setLabel(copyBtn, 'Copy'); }, 1800); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+})();
+
+</script>
+<script>
+/* Scroll-driven type: the band of roles, and the hello in About. */
+(function () {
+  var root = document.documentElement;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var sm = function (a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  var still = function () { return root.classList.contains('still'); };
+  var band = document.querySelector('.band'), rows = Array.prototype.slice.call(document.querySelectorAll('.band-row'));
+  rows.forEach(function (r) { r.innerHTML += r.innerHTML; });
+  var words = rows.map(function (r) { return Array.prototype.slice.call(r.querySelectorAll('b')); });
+  var about = document.getElementById('about'), hello = document.querySelector('.ab-hello');
+  var skew = 0, lastY = scrollY;
+  (function frame() {
+    requestAnimationFrame(frame);
+    var y = scrollY, dy = y - lastY; lastY = y;
+    var vw = innerWidth, b = band.getBoundingClientRect();
+    if (still()) { rows.forEach(function (r) { r.style.transform = ''; }); hello.style.setProperty('--s', 0); return; }
+    if (b.bottom > -80 && b.top < innerHeight + 80) {
+      /* 0 as the band comes in at the bottom, 1 as it leaves at the top */
+      var p = clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1), run = vw * 0.9;
+      skew += (clamp(dy * 0.18, -9, 9) - skew) * 0.12;             // the type leans into a fast scroll
+      rows.forEach(function (r, k) {
+        r.style.transform = 'translate3d(' + (k ? (p - 1) * run : -p * run).toFixed(1) + 'px,0,0) skewX(' + (k ? skew : -skew).toFixed(2) + 'deg)';
+        words[k].forEach(function (w) {                              // ink fills the row from its leading edge as you scroll
+          var q = w.getBoundingClientRect(), at = (k ? vw - q.right : q.left) / vw;   // where the word starts, 0 to 1 across the screen
+          w.style.setProperty('--f', (clamp((p - 0.2 - k * 0.06) * 3.2 - at * 1.1, 0, 1) * 100).toFixed(1) + '%');
+        });
+      });
+    }
+    var a = about.getBoundingClientRect(), t = clamp((innerHeight - a.top) / (innerHeight + a.height * 0.5), 0, 1);
+    hello.style.setProperty('--s', (1 - sm(0, 0.75, t)).toFixed(4));
+  })();
+})();
+</script>
+<script src="js/cursor.js"></script>
+
+</body></html>

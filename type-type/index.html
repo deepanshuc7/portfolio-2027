@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Type Type case study | Deepanshu Chaudhary</title>
+<link rel="icon" href="../images/favicon.ico" sizes="32x32">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="description" content="How Deepanshu Chaudhary designed, built and tested Type Type, a typing practice app in React.">
+<meta name="theme-color" content="#E9E9E6">
+<link href="../css/400.css" rel="stylesheet">
+<link href="../css/500.css" rel="stylesheet">
+<link href="../css/600.css" rel="stylesheet">
+<link href="../css/site.css" rel="stylesheet">
+<link href="../css/case.css" rel="stylesheet">
+<script>
+  (function () {
+    var h = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { var s = localStorage.getItem('dc-motion'); if (s !== null) still = s !== '1'; } catch (e) {}
+    h.classList.add('js'); if (still) h.classList.add('still');
+    /* dark mode: set before anything paints, so a dark visit never flashes the paper colour */
+    var dark = false; try { dark = localStorage.getItem('dc-theme') === 'dark'; } catch (e) {}
+    if (dark) { h.classList.add('dark'); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#0F0F11'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="name-stack" href="../index.html" aria-label="Deepanshu Chaudhary, home"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+  <nav class="head-nav" aria-label="Main">
+    <a href="../index.html#work"><span data-roll="">Work</span></a>
+    <a href="../index.html#about"><span data-roll="">About</span></a>
+    <a href="../index.html#experience"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="navMotion" aria-pressed="true"><span data-roll="">Motion</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+  </nav>
+  <button type="button" class="bars" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<button type="button" class="tgl" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode">
+  <span class="tgl-say" aria-hidden="true"><span class="t-ink">Add some sparkle</span><span class="t-dark">Back to paper</span></span>
+  <span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span>
+</button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden="">
+  <div class="menu-top">
+    <a class="name-stack" href="../index.html"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+    <button type="button" class="bars x" id="menuClose" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <nav aria-label="Site">
+    <ol>
+      <li><a href="../index.html#work" style="--i:0"><small>01</small><span data-roll="">Work</span></a></li>
+      <li><a href="../index.html#about" style="--i:1"><small>02</small><span data-roll="">About</span></a></li>
+      <li><a href="../index.html#experience" style="--i:2"><small>03</small><span data-roll="">Experience</span></a></li>
+      <li><a href="../index.html#education" style="--i:3"><small>04</small><span data-roll="">Education</span></a></li>
+      <li><a href="../index.html#skills" style="--i:4"><small>05</small><span data-roll="">Skills</span></a></li>
+      <li><a href="../index.html#contact" style="--i:5"><small>06</small><span data-roll="">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <div class="toggles">
+      <button type="button" class="motion" id="motionToggle" aria-pressed="true"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Animations</span></button>
+      <button type="button" class="motion" id="themeToggle" aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
+    </div>
+    <div class="links">
+      <a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a>
+      <a class="pill" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <nav class="dock-links" id="dockLinks" aria-label="Main, folded"><div>
+    <a href="../index.html#work" style="--i:0" tabindex="-1"><span data-roll="">Work</span></a>
+    <a href="../index.html#about" style="--i:1" tabindex="-1"><span data-roll="">About</span></a>
+    <a href="../index.html#experience" style="--i:2" tabindex="-1"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills" style="--i:3" tabindex="-1"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact" style="--i:4" tabindex="-1"><span data-roll="">Contact</span></a>
+  </div></nav>
+  <button type="button" class="dock-btn" id="dockBtn" aria-expanded="false" aria-controls="dockLinks"><span class="dock-say"><span class="m">Menu</span><span class="c">Close</span></span><span class="dock-ic" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+
+<main id="main">
+  <section class="pool" id="top">
+    <canvas id="inkTop" aria-hidden="true"></canvas>
+    <div class="over">
+      <div class="hero-role"><h1 class="role c-title" aria-label="Type Type"><span class="role-layer" aria-hidden="true"><span class="ln"><span class="ch">T</span><span class="ch">y</span><span class="ch">p</span><span class="ch">e</span></span><span class="ln"><span class="ch">T</span><span class="ch">y</span><span class="ch">p</span><span class="ch">e</span></span></span></h1></div>
+      <div class="pool-foot"><span class="hero-who">React app<br>Product and engineering</span>
+        <span class="hint" id="hintTop" aria-hidden="true"><span class="hint-mouse">Move to stir the <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span><span class="hint-touch">Tap to drop some <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span></span>
+        <a class="arrow-dn" href="#cover">Scroll <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></a></div>
+    </div>
+  </section>
+  <section class="c-cover" id="cover"><div class="c-pin"><img src="../images/type-type.jpg" alt="Type Type on a laptop: a dark screen with timer, speed, accuracy and a line of words to type"></div></section>
+  <section class="wrap c-facts rv up"><dl><div><dt>Role</dt><dd>Product flow, React implementation, state handling, test strategy and interface design</dd></div><div><dt>Stack</dt><dd>React, JavaScript, TDD, Playwright</dd></div><div><dt>Goal</dt><dd>Typing practice with immediate feedback, clear progress and nothing in the way</dd></div></dl><p class="c-acts"><a class="pill" href="https://type-type-delta.vercel.app/" target="_blank" rel="noopener">Open the app <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a></p></section>
+  <section class="intro"><div class="intro-pin"><p class="statement" id="statement">It looks simple from the outside. But every keystroke changes the state, the feedback, the progress and the result, and one wrong update makes the whole test feel broken.</p><span class="progress" id="introBar" aria-hidden="true"><i></i></span></div></section>
+<section class="c-sec wrap rv up "><h2>Why this project</h2><div class="c-body"><p>I wanted a project whose value came from the quality of the interaction, not from a static layout. A typing test has to respond instantly and correctly to every input, and people feel small bugs straight away: a wrong highlight, a timer that starts early, a result that doesn’t match.</p><p>So it became a place to practise product thinking, state design and testing in one focused app.</p></div></section>
+<section class="c-try" aria-labelledby="tryT"><div class="wrap">
+  <h2 id="tryT">Try the loop</h2>
+  <div class="ty" id="typer"><label class="ty-field"><span class="sr-only">Type the sentence shown</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="ty-line">start typing and see every mistake</span></label>
+  <div class="ty-foot"><p class="ty-say" aria-live="polite"></p><button type="button" class="pill pill-sm" id="tyReset">Reset</button></div></div>
+  <ol class="ty-states"><li data-state="idle"><b>Idle</b>The prompt is visible and the timer has not started.</li><li data-state="active"><b>Active</b>Each key updates feedback and progress.</li><li data-state="done"><b>Completed</b>The prompt is finished and the result appears.</li><li><b>Reset</b>Input and result clear for another try.</li></ol>
+  <p class="c-note">A small version made for this page. The full app has timed tests and running stats.</p>
+</div></section>
+<section class="c-sec wrap rv up "><h2>Product decisions</h2><div class="c-body"><dl class="c-rows"><div><dt>Keep the interface focused</dt><dd>The typing area is the product. I left out controls and decoration that would compete with it.</dd></div><div><dt>Show feedback instantly</dt><dd>Marking each character as it’s typed is more useful than listing errors at the end.</dd></div><div><dt>Design for repetition</dt><dd>Practice repeats, so finishing, resetting and starting again had to feel smooth.</dd></div></dl></div></section>
+<section class="c-sec wrap rv up "><h2>Engineering</h2><div class="c-body"><p>I treated the typing session as a small state machine. When a key arrives, the app compares it with the expected character, updates progress and feedback, and decides whether the test is over. Keeping those decisions apart from the rendering made them easier to test and change.</p></div></section>
+<blockquote class="c-quote wrap rv up"><p>How do we make a tiny interaction reliable enough to trust, over and over again?</p></blockquote>
+<section class="c-sec wrap rv up "><h2>Testing</h2><div class="c-body"><p>The riskiest part was never how it looked. It was whether it behaved across many small input changes, so I wrote the expected behaviour first.</p><dl class="c-rows"><div><dt>Unit tests</dt><dd>Character matching, progress, completion and reset.</dd></div><div><dt>Component tests</dt><dd>What a person can see and do in each state.</dd></div><div><dt>End to end</dt><dd>Playwright opens the app, types through a full test and checks the result.</dd></div></dl></div></section>
+<section class="c-sec wrap rv up "><h2>Edge cases</h2><div class="c-body"><ul class="c-list"><li>The wrong character is typed.</li><li>Input is deleted partway through.</li><li>The timer waits for the first key.</li><li>Results stay hidden until the session ends.</li><li>Restarting clears everything.</li></ul></div></section>
+<section class="c-sec wrap rv up "><h2>Trade-offs</h2><div class="c-body"><p>I chose depth over breadth. More modes would have been easy to add, but the project was stronger with the core loop as the main feature. Multiplayer waits until typing alone feels solid.</p></div></section>
+<section class="c-sec wrap rv up "><h2>What I learned</h2><div class="c-body"><p>Interactive products are more than components and styling. The experience depends on how well the flow, the state and the tests work together. Next come multiplayer races, accuracy trends, difficulty levels and better keyboard and screen reader support.</p></div></section>
+
+  <footer class="pool c-next" id="contact">
+    <canvas id="inkFoot" aria-hidden="true"></canvas>
+    <div class="over">
+      <a class="c-nextlink" href="../heya/index.html" aria-label="Next case study: Heya">
+        <span class="c-nk">Next case study</span>
+        <span class="foot-title ft-wrap" aria-hidden="true"><span class="ft-ln"><span data-roll="">Heya</span></span></span>
+      </a>
+      <div class="pool-foot"><a href="../index.html#work">All projects</a><span class="foot-links"><a href="mailto:c7deepanshu@gmail.com">Email</a><a href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+    </div>
+  </footer>
+</main>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/case.js"></script>
+<script src="../js/cursor.js"></script>
+</body></html>

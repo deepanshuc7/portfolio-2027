@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heya case study | Deepanshu Chaudhary</title>
+<link rel="icon" href="../images/favicon.ico" sizes="32x32">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="description" content="A UX case study by Deepanshu Chaudhary: Heya, an app for finding someone to play sport with, from user stories and testing to build.">
+<meta name="theme-color" content="#E9E9E6">
+<link href="../css/400.css" rel="stylesheet">
+<link href="../css/500.css" rel="stylesheet">
+<link href="../css/600.css" rel="stylesheet">
+<link href="../css/site.css" rel="stylesheet">
+<link href="../css/case.css" rel="stylesheet">
+<script>
+  (function () {
+    var h = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { var s = localStorage.getItem('dc-motion'); if (s !== null) still = s !== '1'; } catch (e) {}
+    h.classList.add('js'); if (still) h.classList.add('still');
+    /* dark mode: set before anything paints, so a dark visit never flashes the paper colour */
+    var dark = false; try { dark = localStorage.getItem('dc-theme') === 'dark'; } catch (e) {}
+    if (dark) { h.classList.add('dark'); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#0F0F11'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="name-stack" href="../index.html" aria-label="Deepanshu Chaudhary, home"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+  <nav class="head-nav" aria-label="Main">
+    <a href="../index.html#work"><span data-roll="">Work</span></a>
+    <a href="../index.html#about"><span data-roll="">About</span></a>
+    <a href="../index.html#experience"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="navMotion" aria-pressed="true"><span data-roll="">Motion</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+  </nav>
+  <button type="button" class="bars" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<button type="button" class="tgl" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode">
+  <span class="tgl-say" aria-hidden="true"><span class="t-ink">Add some sparkle</span><span class="t-dark">Back to paper</span></span>
+  <span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span>
+</button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden="">
+  <div class="menu-top">
+    <a class="name-stack" href="../index.html"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+    <button type="button" class="bars x" id="menuClose" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <nav aria-label="Site">
+    <ol>
+      <li><a href="../index.html#work" style="--i:0"><small>01</small><span data-roll="">Work</span></a></li>
+      <li><a href="../index.html#about" style="--i:1"><small>02</small><span data-roll="">About</span></a></li>
+      <li><a href="../index.html#experience" style="--i:2"><small>03</small><span data-roll="">Experience</span></a></li>
+      <li><a href="../index.html#education" style="--i:3"><small>04</small><span data-roll="">Education</span></a></li>
+      <li><a href="../index.html#skills" style="--i:4"><small>05</small><span data-roll="">Skills</span></a></li>
+      <li><a href="../index.html#contact" style="--i:5"><small>06</small><span data-roll="">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <div class="toggles">
+      <button type="button" class="motion" id="motionToggle" aria-pressed="true"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Animations</span></button>
+      <button type="button" class="motion" id="themeToggle" aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
+    </div>
+    <div class="links">
+      <a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a>
+      <a class="pill" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <nav class="dock-links" id="dockLinks" aria-label="Main, folded"><div>
+    <a href="../index.html#work" style="--i:0" tabindex="-1"><span data-roll="">Work</span></a>
+    <a href="../index.html#about" style="--i:1" tabindex="-1"><span data-roll="">About</span></a>
+    <a href="../index.html#experience" style="--i:2" tabindex="-1"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills" style="--i:3" tabindex="-1"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact" style="--i:4" tabindex="-1"><span data-roll="">Contact</span></a>
+  </div></nav>
+  <button type="button" class="dock-btn" id="dockBtn" aria-expanded="false" aria-controls="dockLinks"><span class="dock-say"><span class="m">Menu</span><span class="c">Close</span></span><span class="dock-ic" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+
+<main id="main">
+  <section class="pool" id="top">
+    <canvas id="inkTop" aria-hidden="true"></canvas>
+    <div class="over">
+      <div class="hero-role"><h1 class="role c-title" aria-label="Heya"><span class="role-layer" aria-hidden="true"><span class="ln"><span class="ch">H</span><span class="ch">e</span><span class="ch">y</span><span class="ch">a</span></span></span></h1></div>
+      <div class="pool-foot"><span class="hero-who">UX case study<br>Sports partner app</span>
+        <span class="hint" id="hintTop" aria-hidden="true"><span class="hint-mouse">Move to stir the <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span><span class="hint-touch">Tap to drop some <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span></span>
+        <a class="arrow-dn" href="#cover">Scroll <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></a></div>
+    </div>
+  </section>
+  <section class="c-cover" id="cover"><div class="c-pin"><img src="../images/heya.jpg" alt="Two phones showing the Heya activities and people screens on a purple background, joined by a yellow line"></div></section>
+  <section class="wrap c-facts rv up"><dl><div><dt>Role</dt><dd>Product designer and technical lead</dd></div><div><dt>Team</dt><dd>Four people, working in an Agile way</dd></div><div><dt>Methods</dt><dd>Competitor analysis, user stories, story mapping, information architecture, wireframes, usability testing</dd></div></dl><p class="c-acts"><a class="pill" href="https://www.figma.com/design/1GYwAZCQxcZ9LfoSUeedoC/Heya--Copy-?node-id=1321-90" target="_blank" rel="noopener">Open in Figma <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a></p></section>
+  <section class="intro"><div class="intro-pin"><p class="statement" id="statement">You want to play, but the people you know don’t. Heya shows you games and people nearby, based on the sports you like.</p><span class="progress" id="introBar" aria-hidden="true"><i></i></span></div></section>
+<section class="c-sec wrap rv up "><h2>The gap</h2><div class="c-body"><p>We looked at the apps people already use for sport. Strava is built around tracking and performance. Apple Fitness covers health data and guided workouts. SportsPartner and Smatch help you find a partner, and dating apps are good at introducing strangers.</p><p>None of them made it easy to get a casual group together. That became the brief: post a game, let people ask to join, and sort out the place and the cost in the same app.</p></div></section>
+<section class="c-sec wrap rv up c-flow"><h2>One game, start to finish</h2><p class="c-lede">We mapped the app through user stories. This one follows a padel game, from the person who posts it to the people who join.</p><ol class="ty-states"><li><b>Post it</b>Pick a sport, level, date and number of players. The app suggests a club nearby.</li><li><b>Ask to join</b>Others find the game and send a request. If their credit is short, they top up first.</li><li><b>Say yes</b>The organiser accepts or declines each request.</li><li><b>Meet and share</b>Everyone lands in a group chat, plays, then posts about it.</li></ol></section>
+<section class="c-sec wrap rv up "><h2>Four tabs</h2><div class="c-body"><p>The stories grouped into four places: activities, the feed, people and your profile. Chat and notifications can be reached from all of them, because arranging a game can start anywhere.</p></div></section>
+<figure class="c-fig rv "><div class="shot"><img src="../images/heya/architecture.png" width="1663" height="1305" alt="Information architecture: navigation splits into Activity, Feed, People and Profile, each with its own screens" loading="lazy"></div><figcaption>The information architecture we designed from.</figcaption></figure>
+<div class="c-pair wrap"><figure class="c-fig rv "><div class="shot"><img src="../images/heya/sketch-1.jpg" width="1500" height="1125" alt="Whiteboard sketch of the navigation, with tabs for people and activity, feed, message and profile" loading="lazy"></div><figcaption>Working out the tabs. The first idea put people and activities together.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/heya/sketch-2.jpg" width="1500" height="1125" alt="Whiteboard sketch of a flow from a profile to a message, a form and an accept or decline step" loading="lazy"></div><figcaption>Proposing an activity from inside a chat.</figcaption></figure>
+</div>
+<div class="c-pair wrap"><figure class="c-fig rv "><div class="shot"><img src="../images/heya/feed.jpg" width="1200" height="1500" alt="Heya activities screen on a phone, with tabs, a location field and a padel activity card" loading="lazy"></div><figcaption><b>Activities.</b> Yellow, for joining or posting a game.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/heya/people.jpg" width="1200" height="1500" alt="Heya people screen on a phone, with faces, a location field and profile cards with sport icons" loading="lazy"></div><figcaption><b>People.</b> Orange, for finding someone who plays what you play.</figcaption></figure>
+</div>
+<section class="c-study"><div class="wrap rv up"><h2>Testing it with people</h2><p class="c-lede">We gave people a clickable prototype and three things to do.</p><ol class="hy-tasks"><li><b>Create</b>Book a padel court for Friday at 18:00, find three more players and publish the game.</li><li><b>Connect</b>Find a 22-year-old padel player who speaks English, and follow her.</li><li><b>Join</b>Check what a weekend session costs and who is going, then join it.</li></ol></div></section>
+<section class="c-sec wrap rv up "><h2>What we learned</h2><div class="c-body"><dl class="c-rows"><div><dt>The activities screen was too busy</dt><dd>Upcoming games sat above everything else and confused people. The cards all looked alike.</dd></div><div><dt>Nobody found “Add credit”</dt><dd>Every person needed help to top up and join.</dd></div><div><dt>Booking came too late</dt><dd>People typed a date and time first, but those come from the court booking.</dd></div><div><dt>People tapped the whole card</dt><dd>They ignored the button inside it, so the card itself has to work.</dd></div><div><dt>The create button split people</dt><dd>Most found it easily. Some older people didn’t.</dd></div></dl></div></section>
+<section class="hy-ba wrap rv up"><div class="hy-txt"><h2>Two views, not one pile</h2><p>Your own games moved behind a second tab, so the first screen is only for discovering. The price is now the largest number on the card, and each sport gets its own colour.</p></div><figure class="ph "><figcaption>Before</figcaption><img src="../images/heya/activities-before.png" width="375" height="1395" alt="First version of the activities screen: upcoming games in a strip on top, then identical purple cards" loading="lazy"></figure><figure class="ph "><figcaption>After</figcaption><img src="../images/heya/activities-after.png" width="375" height="1395" alt="Redesigned activities screen: Discover New and Your Activities tabs, and cards in different colours with a large price" loading="lazy"></figure></section>
+<section class="hy-ba wrap rv up"><div class="hy-txt"><h2>Credit, at the right moment</h2><p>“Add credit” was a small button beside the price. Now, if your balance is short when you join, the app says so and takes you straight to your wallet.</p></div><figure class="ph "><figcaption>Before</figcaption><img src="../images/heya/join-before.png" width="375" height="1130" alt="First version of the activity details: a small Add credit button next to the price, above a large Join activity button" loading="lazy"></figure><figure class="ph mid"><figcaption>After</figcaption><img src="../images/heya/join-after.png" width="341" height="413" alt="Message reading Insufficient balance, with a large Go to wallet button" loading="lazy"></figure></section>
+<section class="c-sec wrap rv up "><h2>Booking, up front</h2><div class="c-body"><p>Creating an activity now asks “Do you need a facility?” Say yes and you choose a club on the map, and the booking fills in the place, date and time. Say no and you set them yourself, for a run in the park or a game at home.</p></div></section>
+<div class="hy-row wrap rv up"><figure class="ph "><figcaption>1. Say if you need a court</figcaption><img src="../images/heya/create.png" width="375" height="812" alt="Create activity: number of players, invite a buddy, and Do you need a facility, yes or no" loading="lazy"></figure><figure class="ph "><figcaption>2. Pick a club</figcaption><img src="../images/heya/map.png" width="375" height="812" alt="Map of Mechelen with four club pins and a search field" loading="lazy"></figure><figure class="ph "><figcaption>3. Check the details</figcaption><img src="../images/heya/booking.png" width="375" height="812" alt="Booking details: Arenal Mechelen, 20 January, 6 PM, 28 euros, with free cancellation within 24 hours" loading="lazy"></figure></div>
+<figure class="c-fig rv "><div class="shot"><img src="../images/heya/card.jpg" width="1080" height="820" alt="Close-up of an activity card: Padel with Lauren, May 22, 0 of 1 buddies, Mechelen, 10 euros per person, View details button" loading="lazy"></div><figcaption>The final card answers what, when, who, where and how much before you open it.</figcaption></figure>
+<section class="c-sec wrap rv up "><h2>Making strangers comfortable</h2><div class="c-body"><dl class="c-rows"><div><dt>Honest levels</dt><dd>You choose from beginner, intermediate, advanced or competition.</dd></div><div><dt>Shared languages</dt><dd>Filter people by the languages they speak, or translate a chat as you go.</dd></div><div><dt>Close enough</dt><dd>Filter people and games by how far away they are.</dd></div><div><dt>A way out</dt><dd>Cancel a court booking within 24 hours at no cost.</dd></div></dl></div></section>
+<section class="hy-ba wrap rv up"><div class="hy-txt"><h2>One chat, two languages</h2><p>Either person can translate the whole conversation with one tap, and go back to the original just as easily.</p></div><figure class="ph "><figcaption>English</figcaption><img src="../images/heya/chat-english.png" width="375" height="812" alt="Chat in English with a Translate conversation button" loading="lazy"></figure><figure class="ph "><figcaption>Dutch</figcaption><img src="../images/heya/chat-dutch.png" width="375" height="812" alt="The same conversation in Dutch with a Show original button" loading="lazy"></figure></section>
+<section class="hy-sys"><div class="wrap rv up"><h2>A design system with one line through it</h2><p>I built it in Figma, then translated it to React Native. A single looping line ties everything together: it writes the logo and draws every sport. The rest is set out below, at real size and in the real fonts.</p></div></section>
+<div class="ds">
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Colour</h3><p>Yellow, purple and orange carry the brand, on white. Purple marks what you can press. Select a colour to copy it.</p></div><div class="ds-colours"><div class="ds-brand"><button type="button" class="ds-c" data-hex="#FFD639" style="--c:#FFD639;--t:#000" aria-label="Copy Yellow, #FFD639"><b>Yellow</b><span class="ds-hex">#FFD639</span><small>Activities, create</small></button><button type="button" class="ds-c" data-hex="#8338B5" style="--c:#8338B5;--t:#fff" aria-label="Copy Purple, #8338B5"><b>Purple</b><span class="ds-hex">#8338B5</span><small>Buttons, links, active tab</small></button><button type="button" class="ds-c" data-hex="#FF571F" style="--c:#FF571F;--t:#000" aria-label="Copy Orange, #FF571F"><b>Orange</b><span class="ds-hex">#FF571F</span><small>People, sport drawings</small></button><button type="button" class="ds-c" data-hex="#FFFFFF" style="--c:#FFFFFF;--t:#000" aria-label="Copy White, #FFFFFF"><b>White</b><span class="ds-hex">#FFFFFF</span><small>Background</small></button></div><div class="ds-second"><button type="button" class="ds-c" data-hex="#FFE582" style="--c:#FFE582;--t:#000" aria-label="Copy Light yellow, #FFE582"><b>Light yellow</b><span class="ds-hex">#FFE582</span></button><button type="button" class="ds-c" data-hex="#D1ADE9" style="--c:#D1ADE9;--t:#000" aria-label="Copy Light purple, #D1ADE9"><b>Light purple</b><span class="ds-hex">#D1ADE9</span></button><button type="button" class="ds-c" data-hex="#FFB9A1" style="--c:#FFB9A1;--t:#000" aria-label="Copy Peach, #FFB9A1"><b>Peach</b><span class="ds-hex">#FFB9A1</span></button></div><div class="ds-neutral"><button type="button" class="ds-c" data-hex="#FFFFFF" style="--c:#FFFFFF;--t:#000" aria-label="Copy Neutral 50, #FFFFFF"><b>Neutral 50</b><span class="ds-hex">#FFFFFF</span></button><button type="button" class="ds-c" data-hex="#D0D0D0" style="--c:#D0D0D0;--t:#000" aria-label="Copy Neutral 100, #D0D0D0"><b>Neutral 100</b><span class="ds-hex">#D0D0D0</span></button><button type="button" class="ds-c" data-hex="#A0A0A0" style="--c:#A0A0A0;--t:#000" aria-label="Copy Neutral 300, #A0A0A0"><b>Neutral 300</b><span class="ds-hex">#A0A0A0</span></button><button type="button" class="ds-c" data-hex="#7F7F7F" style="--c:#7F7F7F;--t:#000" aria-label="Copy Neutral 400, #7F7F7F"><b>Neutral 400</b><span class="ds-hex">#7F7F7F</span></button><button type="button" class="ds-c" data-hex="#615C5C" style="--c:#615C5C;--t:#fff" aria-label="Copy Neutral 800, #615C5C"><b>Neutral 800</b><span class="ds-hex">#615C5C</span></button><button type="button" class="ds-c" data-hex="#000000" style="--c:#000000;--t:#fff" aria-label="Copy Neutral 900, #000000"><b>Neutral 900</b><span class="ds-hex">#000000</span></button></div></div></div>
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Typography</h3><p>Cabin is warm and rounded, so it leads. Mulish stays quiet and easy to read in small sizes. Values are size and line height in pixels.</p></div><div class="ds-type"><div><p class="ds-aa cabin">Aa</p><p class="ds-fn">Cabin, for headings</p><ul><li><span class="cabin" style="font-weight:700;font-size:48px;line-height:48px">Header 1</span><em>Bold 48/40</em></li><li><span class="cabin" style="font-weight:700;font-size:32px;line-height:40px">Header 2</span><em>Bold 32/40</em></li><li><span class="cabin" style="font-weight:700;font-size:24px;line-height:32px">Header 3</span><em>Bold 24/32</em></li><li><span class="cabin" style="font-weight:500;font-size:18px;line-height:24px">Header 4</span><em>Medium 18/24</em></li><li><span class="cabin" style="font-weight:500;font-size:16px;line-height:24px">Header 5</span><em>Medium 16/24</em></li><li><span class="cabin" style="font-weight:500;font-size:12px;line-height:16px">Header 6</span><em>Medium 12/16</em></li></ul></div><div><p class="ds-aa mulish">Aa</p><p class="ds-fn">Mulish, for body text</p><ul><li><span class="mulish" style="font-weight:500;font-size:32px;line-height:56px">Body 1</span><em>Medium 32/56</em></li><li><span class="mulish" style="font-weight:500;font-size:24px;line-height:40px">Body 2</span><em>Medium 24/40</em></li><li><span class="mulish" style="font-weight:500;font-size:20px;line-height:24px">Body 3</span><em>Medium 20/24</em></li><li><span class="mulish" style="font-weight:400;font-size:18px;line-height:24px">Body 4</span><em>Regular 18/24</em></li><li><span class="mulish" style="font-weight:300;font-size:16px;line-height:24px">Body 5</span><em>Light 16/24</em></li><li><span class="mulish" style="font-weight:300;font-size:14px;line-height:24px">Body 6</span><em>Light 14/24</em></li><li><span class="mulish" style="font-weight:500;font-size:12px;line-height:16px">Body 7</span><em>Medium 12/16</em></li></ul></div></div></div>
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Grid</h3><p>Four columns on a 375-pixel screen. Fields, buttons and cards are laid out on them.</p></div><div class="ds-grid"><div class="ds-phone"><img src="../images/heya/activities-after.png" width="375" height="1395" alt="The activities screen with the four-column grid laid over it" loading="lazy"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><dl><div><dt>4</dt><dd>columns</dd></div><div><dt>74</dt><dd>pixels per column</dd></div><div><dt>16</dt><dd>pixels between columns</dd></div><div><dt>16</dt><dd>pixels at each edge</dd></div></dl></div></div>
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Spacing</h3><p>Ten steps from 4 to 64 pixels. Gaps come from this list, so screens keep the same rhythm.</p></div><ul class="ds-space"><li><i style="width:4px;height:4px"></i>4</li><li><i style="width:8px;height:8px"></i>8</li><li><i style="width:12px;height:12px"></i>12</li><li><i style="width:16px;height:16px"></i>16</li><li><i style="width:24px;height:24px"></i>24</li><li><i style="width:32px;height:32px"></i>32</li><li><i style="width:40px;height:40px"></i>40</li><li><i style="width:48px;height:48px"></i>48</li><li><i style="width:56px;height:56px"></i>56</li><li><i style="width:64px;height:64px"></i>64</li></ul></div>
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Radius</h3><p>Small corners for buttons, larger ones for cards and sheets, full circles for icons and faces.</p></div><ul class="ds-rad"><li><i style="border-radius:4px"></i><b>S</b>4</li><li><i style="border-radius:8px"></i><b>M</b>8</li><li><i style="border-radius:16px"></i><b>L</b>16</li><li><i style="border-radius:32px"></i><b>XL</b>32</li><li><i style="border-radius:128px"></i><b>2XL</b>128</li><li><i style="border-radius:360px"></i><b>3XL</b>360</li></ul></div>
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Icons</h3><p>Fifteen sports, each with the brand’s loose, looping line. The interface icons are plainer, so they don’t compete.</p></div><div><ul class="ds-sport"><li style="--b:#FF571F;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-football.png);mask-image:url(../images/heya/sport-football.png)"></i>Football</li><li style="--b:#D1ADE9;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-basketball.png);mask-image:url(../images/heya/sport-basketball.png)"></i>Basketball</li><li style="--b:#FFD639;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-volleyball.png);mask-image:url(../images/heya/sport-volleyball.png)"></i>Volleyball</li><li style="--b:#8338B5;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-padel.png);mask-image:url(../images/heya/sport-padel.png)"></i>Padel</li><li style="--b:#FF571F;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-workout.png);mask-image:url(../images/heya/sport-workout.png)"></i>Workout</li><li style="--b:#FFD639;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-cycling.png);mask-image:url(../images/heya/sport-cycling.png)"></i>Cycling</li><li style="--b:#8338B5;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-rugby.png);mask-image:url(../images/heya/sport-rugby.png)"></i>American football</li><li style="--b:#FF571F;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-baseball.png);mask-image:url(../images/heya/sport-baseball.png)"></i>Baseball</li><li style="--b:#D1ADE9;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-pingpong.png);mask-image:url(../images/heya/sport-pingpong.png)"></i>Ping-pong</li><li style="--b:#FFD639;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-badminton.png);mask-image:url(../images/heya/sport-badminton.png)"></i>Badminton</li><li style="--b:#FF571F;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-running.png);mask-image:url(../images/heya/sport-running.png)"></i>Running</li><li style="--b:#D1ADE9;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-tennis.png);mask-image:url(../images/heya/sport-tennis.png)"></i>Tennis</li><li style="--b:#FFD639;--l:#FF571F"><i style="-webkit-mask-image:url(../images/heya/sport-kayaking.png);mask-image:url(../images/heya/sport-kayaking.png)"></i>Kayaking</li><li style="--b:#8338B5;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-swimming.png);mask-image:url(../images/heya/sport-swimming.png)"></i>Swimming</li><li style="--b:#FF571F;--l:#FFD639"><i style="-webkit-mask-image:url(../images/heya/sport-lifting.png);mask-image:url(../images/heya/sport-lifting.png)"></i>Lifting</li></ul><div class="ds-ui" role="img" aria-label="44 interface icons, such as search, calendar, map, wallet, chat and filter"></div></div></div>
+<div class="ds-f wrap rv up"><div class="ds-h"><h3>Buttons</h3><p>Four sizes, and one look for each state.</p></div><div class="ds-btn" aria-hidden="true"><div><em>Enabled</em><span class="en xl">Button</span><span class="en lg">Button</span><span class="en md">Button</span><span class="en sm">Button</span></div><div><em>Pressed</em><span class="en pr xl">Button</span><span class="en pr lg">Button</span><span class="en pr md">Button</span><span class="en pr sm">Button</span></div><div><em>Outlined</em><span class="ol xl">Button</span><span class="ol lg">Button</span><span class="ol md">Button</span><span class="ol sm">Button</span></div><div><em>Disabled</em><span class="di xl">Button</span><span class="di lg">Button</span><span class="di md">Button</span><span class="di sm">Button</span></div></div></div>
+</div>
+<figure class="c-fig rv "><div class="shot"><img src="../images/heya/line.jpg" width="1402" height="500" alt="The Heya logo, one looping yellow line, beside the words Find your sport buddy" loading="lazy"></div></figure>
+<section class="c-sec wrap rv up "><h2>Building it</h2><div class="c-body"><p>I led development for a four-person team, working in an Agile way from concept to production. I also planned the back-end flows for users, activities and finding partners.</p><dl class="c-rows"><div><dt>App</dt><dd>React Native and Expo.</dd></div><div><dt>Messages</dt><dd>Real-time chat over WebSockets, with push notifications.</dd></div><div><dt>Payments</dt><dd>Stripe, behind the wallet and bookings.</dd></div><div><dt>Back end</dt><dd>Laravel services and REST APIs on a MySQL database.</dd></div></dl></div></section>
+
+  <footer class="pool c-next" id="contact">
+    <canvas id="inkFoot" aria-hidden="true"></canvas>
+    <div class="over">
+      <a class="c-nextlink" href="../mumbai-cafe/index.html" aria-label="Next case study: Mumbai Cafe">
+        <span class="c-nk">Next case study</span>
+        <span class="foot-title ft-wrap" aria-hidden="true"><span class="ft-ln"><span data-roll="">Mumbai</span></span><span class="ft-ln"><span data-roll="">Cafe</span></span></span>
+      </a>
+      <div class="pool-foot"><a href="../index.html#work">All projects</a><span class="foot-links"><a href="mailto:c7deepanshu@gmail.com">Email</a><a href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+    </div>
+  </footer>
+</main>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/case.js"></script>
+<script src="../js/cursor.js"></script>
+</body></html>

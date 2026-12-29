@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mumbai Cafe case study | Deepanshu Chaudhary</title>
+<link rel="icon" href="../images/favicon.ico" sizes="32x32">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="description" content="A UX case study by Deepanshu Chaudhary: a table reservation app for a cafe in Mumbai, from interviews to prototype.">
+<meta name="theme-color" content="#E9E9E6">
+<link href="../css/400.css" rel="stylesheet">
+<link href="../css/500.css" rel="stylesheet">
+<link href="../css/600.css" rel="stylesheet">
+<link href="../css/site.css" rel="stylesheet">
+<link href="../css/case.css" rel="stylesheet">
+<script>
+  (function () {
+    var h = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { var s = localStorage.getItem('dc-motion'); if (s !== null) still = s !== '1'; } catch (e) {}
+    h.classList.add('js'); if (still) h.classList.add('still');
+    /* dark mode: set before anything paints, so a dark visit never flashes the paper colour */
+    var dark = false; try { dark = localStorage.getItem('dc-theme') === 'dark'; } catch (e) {}
+    if (dark) { h.classList.add('dark'); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#0F0F11'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="name-stack" href="../index.html" aria-label="Deepanshu Chaudhary, home"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+  <nav class="head-nav" aria-label="Main">
+    <a href="../index.html#work"><span data-roll="">Work</span></a>
+    <a href="../index.html#about"><span data-roll="">About</span></a>
+    <a href="../index.html#experience"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="navMotion" aria-pressed="true"><span data-roll="">Motion</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+  </nav>
+  <button type="button" class="bars" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<button type="button" class="tgl" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode">
+  <span class="tgl-say" aria-hidden="true"><span class="t-ink">Add some sparkle</span><span class="t-dark">Back to paper</span></span>
+  <span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span>
+</button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden="">
+  <div class="menu-top">
+    <a class="name-stack" href="../index.html"><span data-roll="">Deepanshu</span><span data-roll="">Chaudhary</span></a>
+    <button type="button" class="bars x" id="menuClose" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <nav aria-label="Site">
+    <ol>
+      <li><a href="../index.html#work" style="--i:0"><small>01</small><span data-roll="">Work</span></a></li>
+      <li><a href="../index.html#about" style="--i:1"><small>02</small><span data-roll="">About</span></a></li>
+      <li><a href="../index.html#experience" style="--i:2"><small>03</small><span data-roll="">Experience</span></a></li>
+      <li><a href="../index.html#education" style="--i:3"><small>04</small><span data-roll="">Education</span></a></li>
+      <li><a href="../index.html#skills" style="--i:4"><small>05</small><span data-roll="">Skills</span></a></li>
+      <li><a href="../index.html#contact" style="--i:5"><small>06</small><span data-roll="">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <div class="toggles">
+      <button type="button" class="motion" id="motionToggle" aria-pressed="true"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Animations</span></button>
+      <button type="button" class="motion" id="themeToggle" aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
+    </div>
+    <div class="links">
+      <a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a>
+      <a class="pill" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <nav class="dock-links" id="dockLinks" aria-label="Main, folded"><div>
+    <a href="../index.html#work" style="--i:0" tabindex="-1"><span data-roll="">Work</span></a>
+    <a href="../index.html#about" style="--i:1" tabindex="-1"><span data-roll="">About</span></a>
+    <a href="../index.html#experience" style="--i:2" tabindex="-1"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills" style="--i:3" tabindex="-1"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact" style="--i:4" tabindex="-1"><span data-roll="">Contact</span></a>
+  </div></nav>
+  <button type="button" class="dock-btn" id="dockBtn" aria-expanded="false" aria-controls="dockLinks"><span class="dock-say"><span class="m">Menu</span><span class="c">Close</span></span><span class="dock-ic" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+
+<main id="main">
+  <section class="pool" id="top">
+    <canvas id="inkTop" aria-hidden="true"></canvas>
+    <div class="over">
+      <div class="hero-role"><h1 class="role c-title" aria-label="Mumbai Cafe"><span class="role-layer" aria-hidden="true"><span class="ln"><span class="ch">M</span><span class="ch">u</span><span class="ch">m</span><span class="ch">b</span><span class="ch">a</span><span class="ch">i</span></span><span class="ln"><span class="ch">C</span><span class="ch">a</span><span class="ch">f</span><span class="ch">e</span></span></span></h1></div>
+      <div class="pool-foot"><span class="hero-who">UX case study<br>March – May 2021</span>
+        <span class="hint" id="hintTop" aria-hidden="true"><span class="hint-mouse">Move to stir the <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span><span class="hint-touch">Tap to drop some <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span></span>
+        <a class="arrow-dn" href="#cover">Scroll <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></a></div>
+    </div>
+  </section>
+  <section class="c-cover" id="cover"><div class="c-pin"><img src="../images/mumbai-cafe.jpg" alt="Mumbai Cafe reservation app: logo beside home, booking, offers and login screens"></div></section>
+  <section class="wrap c-facts rv up"><dl><div><dt>Role</dt><dd>UX designer, from conception to delivery</dd></div><div><dt>Methods</dt><dd>Interviews, wireframes, prototypes and a usability study</dd></div><div><dt>Goal</dt><dd>Let people reserve a table at Mumbai Cafe easily</dd></div></dl></section>
+  <section class="intro"><div class="intro-pin"><p class="statement" id="statement">At peak hours it’s hard to find a table at a cafe in Mumbai. For someone with a short break, a wasted trip costs time they don’t have.</p><span class="progress" id="introBar" aria-hidden="true"><i></i></span></div></section>
+<section class="c-sec wrap rv up "><h2>Research</h2><div class="c-body"><p>I ran interviews and made empathy maps to understand who I was designing for. The main group was working adults with busy schedules. At peak hours they struggled to find a table anywhere, and sometimes left because the cafe was full.</p><dl class="c-rows"><div><dt>Time</dt><dd>Working adults are too busy to go looking for a free table.</dd></div><div><dt>Accessibility</dt><dd>Booking platforms don’t always work with assistive technology.</dd></div><div><dt>Information</dt><dd>Text-heavy menus are hard to read and order from.</dd></div></dl></div></section>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/persona.jpg" width="993" height="563" alt="Persona card for Taniya Singh, 30, a team leader from Pune who travels to Mumbai for work" loading="lazy"></div><figcaption>Taniya needs an easy way to reserve, because she has no time to visit a cafe and find it full.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/journey.jpg" width="988" height="567" alt="Journey map with five steps, from getting the app to the reservation summary" loading="lazy"></div><figcaption>Mapping her journey showed how much a dedicated booking app would help.</figcaption></figure>
+<section class="c-sec wrap rv up "><h2>First designs</h2><div class="c-body"><p>I sketched several versions of the home screen on paper and kept the parts that answered a pain point. I put a quick, easy booking step first to save people time.</p></div></section>
+<div class="c-pair wrap"><figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/paper.jpg" width="954" height="674" alt="Five hand-drawn home screen wireframes" loading="lazy"></div><figcaption>Paper wireframes for the home screen.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/wireframe.jpg" width="956" height="674" alt="Digital wireframe of the home screen with notes on the reserve button and recent bookings" loading="lazy"></div><figcaption>The home screen wireframe, with a clear button to reserve.</figcaption></figure>
+</div>
+<div class="c-pair wrap"><figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/menu.jpg" width="956" height="674" alt="Wireframe of the side menu with five labelled links" loading="lazy"></div><figcaption>Navigation planned with screen readers in mind.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/lofi.jpg" width="960" height="615" alt="Low-fidelity prototype with arrows linking the booking screens" loading="lazy"></div><figcaption>The low-fidelity prototype used in the study. <a href="https://bit.ly/3uAE8yd" target="_blank" rel="noopener">Open it</a>.</figcaption></figure>
+</div>
+<section class="c-study"><div class="wrap rv up"><h2>Usability study</h2><dl><div><dt>4</dt><dd>participants</dd></div><div><dt>20–25</dt><dd>minutes each</dd></div><div><dt>Remote</dt><dd>unmoderated, in India</dd></div></dl></div></section>
+<section class="c-sec wrap rv up "><h2>What changed</h2><div class="c-body"><dl class="c-rows"><div><dt>A better view of recent bookings</dt><dd>People wanted to see their bookings more clearly.</dd></div><div><dt>A separate page for booking details</dt><dd>People needed one place to enter their information, apart from choosing a time.</dd></div></dl></div></section>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/before-after.jpg" width="960" height="615" alt="One crowded booking form before the study, and two simpler screens after it" loading="lazy"></div><figcaption>Before the study, one long form. After it, two short steps.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/screens.jpg" width="960" height="520" alt="Four final screens: book a table, home, bookings and payment" loading="lazy"></div></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/mumbai-cafe/hifi.jpg" width="1203" height="596" alt="High-fidelity prototype showing every screen and the links between them" loading="lazy"></div><figcaption>The high-fidelity prototype. <a href="https://bit.ly/3o6r0yI" target="_blank" rel="noopener">Open it</a>.</figcaption></figure>
+<section class="c-sec wrap rv up "><h2>Accessibility</h2><div class="c-body"><p>Images have alt text for people who use screen readers, and icons support the labels in the navigation.</p></div></section>
+<blockquote class="c-quote wrap rv up"><p>“The app made it so easy to reserve table at the Mumbai Cafe.”</p><cite>Feedback on the app</cite></blockquote>
+<section class="c-sec wrap rv up "><h2>What I learned</h2><div class="c-body"><p>The first ideas are only the start. The usability study and peer feedback shaped every version that followed. Next I would run another study to check the pain points are solved, and do more research to find new ones.</p></div></section>
+
+  <footer class="pool c-next" id="contact">
+    <canvas id="inkFoot" aria-hidden="true"></canvas>
+    <div class="over">
+      <a class="c-nextlink" href="../type-type/index.html" aria-label="Next case study: Type Type">
+        <span class="c-nk">Next case study</span>
+        <span class="foot-title ft-wrap" aria-hidden="true"><span class="ft-ln"><span data-roll="">Type</span></span><span class="ft-ln"><span data-roll="">Type</span></span></span>
+      </a>
+      <div class="pool-foot"><a href="../index.html#work">All projects</a><span class="foot-links"><a href="mailto:c7deepanshu@gmail.com">Email</a><a href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+    </div>
+  </footer>
+</main>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/case.js"></script>
+<script src="../js/cursor.js"></script>
+</body></html>
