@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Caffe case study | Deepanshu Chaudhary</title>
+<link rel="icon" href="../images/favicon.ico" sizes="32x32">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="description" content="Why Deepanshu Chaudhary built Coffee Caffe, a scroll animation study, and why this much motion is not always the best idea.">
+<meta name="theme-color" content="#E9E9E6">
+<link rel="canonical" href="https://www.deepanshu.space/coffee-caffe/">
+<meta property="og:title" content="Coffee Caffe case study | Deepanshu Chaudhary">
+<meta property="og:description" content="Why Deepanshu Chaudhary built Coffee Caffe, a scroll animation study, and why this much motion is not always the best idea.">
+<meta property="og:image" content="https://www.deepanshu.space/images/coffee-caffe.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="../css/400.css" rel="stylesheet">
+<link href="../css/500.css" rel="stylesheet">
+<link href="../css/600.css" rel="stylesheet">
+<link href="../css/site.css" rel="stylesheet">
+<link href="../css/case.css" rel="stylesheet">
+<script>
+  (function () {
+    var h = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { var s = localStorage.getItem('dc-motion'); if (s !== null) still = s !== '1'; } catch (e) {}
+    h.classList.add('js'); if (still) h.classList.add('still');
+    /* dark mode: set before anything paints, so a dark visit never flashes the paper colour */
+    var dark = false; try { dark = localStorage.getItem('dc-theme') === 'dark'; } catch (e) {}
+    if (dark) { h.classList.add('dark'); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#0F0F11'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="name-stack" href="../index.html" aria-label="deepanshu.space, home"><span data-roll="">Deepanshu</span><span data-roll="">.space</span></a>
+  <nav class="head-nav" aria-label="Main">
+    <a href="../index.html#work"><span data-roll="">Work</span></a>
+    <a href="../index.html#about"><span data-roll="">About</span></a>
+    <a href="../index.html#experience"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="navTheme" data-theme-switch aria-pressed="false"><span data-roll="">Dark</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+    <button type="button" class="nav-motion" id="navMotion" aria-pressed="true"><span data-roll="">Motion</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+  </nav>
+  <button type="button" class="bars" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<button type="button" class="to-top" id="toTop" aria-label="Go to top" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg></button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden="">
+  <div class="menu-top">
+    <a class="name-stack" href="../index.html"><span data-roll="">Deepanshu</span><span data-roll="">.space</span></a>
+    <button type="button" class="bars x" id="menuClose" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <nav aria-label="Site">
+    <ol>
+      <li><a href="../index.html#work" style="--i:0"><small>01</small><span data-roll="">Work</span></a></li>
+      <li><a href="../index.html#about" style="--i:1"><small>02</small><span data-roll="">About</span></a></li>
+      <li><a href="../index.html#experience" style="--i:2"><small>03</small><span data-roll="">Experience</span></a></li>
+      <li><a href="../index.html#education" style="--i:3"><small>04</small><span data-roll="">Education</span></a></li>
+      <li><a href="../index.html#skills" style="--i:4"><small>05</small><span data-roll="">Skills</span></a></li>
+      <li><a href="../index.html#contact" style="--i:5"><small>06</small><span data-roll="">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <div class="toggles">
+      <button type="button" class="motion" id="motionToggle" aria-pressed="true"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Animations</span></button>
+      <button type="button" class="motion" id="themeToggle" data-theme-switch aria-pressed="false"><span class="sw" aria-hidden="true"><span class="knob"></span></span><span>Dark mode</span></button>
+    </div>
+    <div class="links">
+      <a class="pill" href="mailto:c7deepanshu@gmail.com">Email <i aria-hidden="true">↗</i></a>
+      <a class="pill" href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <nav class="dock-links" id="dockLinks" aria-label="Main, folded"><div>
+    <a href="../index.html#work" style="--i:0" tabindex="-1"><span data-roll="">Work</span></a>
+    <a href="../index.html#about" style="--i:1" tabindex="-1"><span data-roll="">About</span></a>
+    <a href="../index.html#experience" style="--i:2" tabindex="-1"><span data-roll="">Experience</span></a>
+    <a href="../index.html#skills" style="--i:3" tabindex="-1"><span data-roll="">Skills</span></a>
+    <a href="../index.html#contact" style="--i:4" tabindex="-1"><span data-roll="">Contact</span></a>
+    <button type="button" class="nav-motion" id="dockTheme" data-theme-switch aria-pressed="false" style="--i:5" tabindex="-1"><span data-roll="">Dark</span><span class="nav-sw" aria-hidden="true"><span class="nav-knob"></span></span></button>
+  </div></nav>
+  <button type="button" class="dock-btn" id="dockBtn" aria-expanded="false" aria-controls="dockLinks"><span class="dock-say"><span class="m">Menu</span><span class="c">Close</span></span><span class="dock-ic" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+
+<main id="main">
+  <section class="pool" id="top">
+    <canvas id="inkTop" aria-hidden="true"></canvas>
+    <div class="over">
+      <div class="hero-role"><h1 class="role c-title" aria-label="Coffee Caffe"><span class="role-layer" aria-hidden="true"><span class="ln"><span class="ch">C</span><span class="ch">o</span><span class="ch">f</span><span class="ch">f</span><span class="ch">e</span><span class="ch">e</span></span><span class="ln"><span class="ch">C</span><span class="ch">a</span><span class="ch">f</span><span class="ch">f</span><span class="ch">e</span></span></span></h1></div>
+      <div class="pool-foot"><span class="hero-who">Animation study<br>Concept website</span>
+        <span class="hint" id="hintTop" aria-hidden="true"><span class="hint-mouse">Move to stir the <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span><span class="hint-touch">Tap to drop some <span class="t-ink">ink</span><span class="t-dark">champagne</span>.</span></span>
+        <a class="arrow-dn" href="#cover">Scroll <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></a></div>
+    </div>
+  </section>
+  <section class="c-cover" id="cover"><div class="c-pin"><img src="../images/coffee-caffe.jpg" alt="Coffee Caffe home screen: coffee pours between the words coffee and caffe into a red cup on a green background"></div></section>
+  <section class="wrap c-facts rv up"><dl><div><dt>Role</dt><dd>Concept, motion design and front-end development</dd></div><div><dt>Stack</dt><dd>HTML, CSS, JavaScript, Canvas, WebGL</dd></div><div><dt>Goal</dt><dd>Show how scroll animation can tell a story on a website, and where it gets in the way</dd></div></dl><p class="c-acts"><a class="pill" href="https://hilarious-entremet-ad7ed7.netlify.app/" target="_blank" rel="noopener">View live <i aria-hidden="true">↗</i><span class="sr-only">(opens in a new tab)</span></a></p></section>
+  <section class="intro"><div class="intro-pin"><p class="statement" id="statement">I built this to see how far scroll animation can carry a website. It also showed me when it shouldn’t.</p><span class="progress" id="introBar" aria-hidden="true"><i></i></span></div></section>
+<section class="c-sec wrap rv up "><h2>Why this project</h2><div class="c-body"><p>Coffee Caffe is not a real cafe, and there was no client. It’s a showcase for motion: one coffee pour, told through scrolling.</p><p>A made-up espresso bar gave me a simple story with a clear start and end, so the animation could be the main subject.</p></div></section>
+<div class="c-pair wrap"><figure class="c-fig rv "><div class="shot"><img src="../images/coffee-caffe/pour.jpg" width="1600" height="1000" alt="Coffee pouring into a red cup seen from above, beside the words poured slow" loading="lazy"></div><figcaption><b>The pour.</b> The camera moves over the cup as you scroll.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/coffee-caffe/splash.jpg" width="1600" height="1000" alt="A crown-shaped splash in the middle of the coffee, beside the words then, splash" loading="lazy"></div><figcaption><b>The splash.</b> The stream ends and one drop lands.</figcaption></figure></div>
+<div class="c-pair wrap"><figure class="c-fig rv "><div class="shot"><img src="../images/coffee-caffe/vortex.jpg" width="1600" height="1000" alt="Red labels with the names of coffee drinks flying out of a swirl of coffee" loading="lazy"></div><figcaption><b>The vortex.</b> Drink names fly out as the view drops into the cup.</figcaption></figure>
+<figure class="c-fig rv "><div class="shot"><img src="../images/coffee-caffe/drink.jpg" width="1600" height="1000" alt="A glass cappuccino on red, with lines marking 60 ml each of espresso, steamed milk and milk foam" loading="lazy"></div><figcaption><b>The drink.</b> Each glass fills in layers, and each layer is labelled as it’s poured.</figcaption></figure></div>
+<section class="c-sec wrap rv up "><h2>How it works</h2><div class="c-body"><p>The film doesn’t play on its own. Your scroll position picks which frame to show, so scrolling back rewinds the pour.</p><p>The pace isn’t even. The film slows down where there is text to read and speeds up in between. The drinks at the end are different: once you arrive, they pour in real time.</p></div></section>
+<blockquote class="c-quote wrap rv up"><p>It looks impressive. That doesn’t make it the best idea.</p></blockquote>
+<section class="c-sec wrap rv up "><h2>Why it’s not always the best idea</h2><div class="c-body"><p>Most people visit a cafe website for the menu, the address or the opening hours. I measured what this one asks of them first.</p><dl class="c-rows"><div><dt>It delays the answer</dt><dd>The menu starts almost seven screens down. The address and opening hours come after it.</dd></div><div><dt>It’s heavy</dt><dd>The full page is about 5.8 MB on desktop and 4.2 MB on mobile. Most of that is animation.</dd></div><div><dt>It takes control</dt><dd>The intro locks scrolling for about two seconds, and the navigation disappears during the vortex.</dd></div><div><dt>Phones lose out</dt><dd>The Drinks and Menu links are hidden on small screens, so the way to the menu is through the film.</dd></div><div><dt>Reduced motion only goes so far</dt><dd>For people who ask for less motion the intro is skipped, but the film still downloads and still moves as they scroll.</dd></div></dl></div></section>
+<section class="c-sec wrap rv up "><h2>When I’d use it</h2><div class="c-body"><dl class="c-rows"><div><dt>A good fit</dt><dd>Product launches, campaigns and brand stories, where people come once and the experience is the point.</dd></div><div><dt>A poor fit</dt><dd>Booking, shops, dashboards and anything people visit often or in a hurry. There, speed and clarity matter more.</dd></div></dl></div></section>
+<section class="c-sec wrap rv up "><h2>What I’d change for a real cafe</h2><div class="c-body"><ul class="c-list"><li>Put the opening hours, address and menu first.</li><li>Keep the film short, and let people choose to watch it.</li><li>Show a still image to anyone who asks for reduced motion, and don’t download the film.</li><li>Keep the navigation visible on every screen size.</li></ul></div></section>
+<section class="c-sec wrap rv up "><h2>What I learned</h2><div class="c-body"><p>Animation should help someone understand or feel something. If it only makes them wait, it’s decoration.</p></div></section>
+
+  <footer class="pool c-next" id="contact">
+    <canvas id="inkFoot" aria-hidden="true"></canvas>
+    <div class="over">
+      <a class="c-nextlink" href="../type-type/index.html" aria-label="Next case study: Type Type">
+        <span class="c-nk">Next case study</span>
+        <span class="foot-title ft-wrap" aria-hidden="true"><span class="ft-ln"><span data-roll="">Type</span></span><span class="ft-ln"><span data-roll="">Type</span></span></span>
+      </a>
+      <div class="pool-foot"><a href="../index.html#work">All projects</a><span class="foot-links"><a href="mailto:c7deepanshu@gmail.com">Email</a><a href="https://www.linkedin.com/in/deepanshuc7/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+    </div>
+  </footer>
+</main>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/case.js"></script>
+<script src="../js/cursor.js"></script>
+</body></html>
