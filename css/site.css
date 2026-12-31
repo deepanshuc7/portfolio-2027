@@ -458,8 +458,9 @@
     .w-facts dd { color:var(--text); }
   }
   @media (max-width:860px) {
-    .w-card[data-name="Mumbai Cafe"] .w-media img, .w-card[data-name="Syncrotech"] .w-media img, .w-card[data-name="Volvo Truck App"] .w-media img, .w-card[data-name="Movie Watchlist"] .w-media img { object-position:0 50%; }
-    .w-card[data-name="Plantree"] .w-media img { object-position:62% 50%; }
+    /* phones and small tablets: the whole picture, never a cropped slice */
+    .work:not(.gl) .w-card:not([hidden]) { justify-content:center; }
+    .work:not(.gl) .w-media { flex:none; min-height:0; aspect-ratio:16 / 10; }
   }
   .w-ink { position:absolute; inset:0; width:100%; height:100%; background:var(--bg); pointer-events:none; }
   .still .w-ink { display:none; }
